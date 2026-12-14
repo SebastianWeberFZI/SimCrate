@@ -1,0 +1,29 @@
+# sim-dramsys: DramsysRs - service time from DRAMSys accesses (R6/D65)
+# Properties as in resources/launch.cmd of DramsysRs.fmu in the Eclipse prototype; the
+# harness runs in the same container (instead of dramsys-container.cmd).
+# E50: a run selects another configuration with the option MLPS_DRAMSYS_CONFIG; its calibration
+# comes from mlps.dramsys.timeScale.<file> (first batch of 1000 accesses at stride 64 = 1/rate:
+# DDR3 16045000 ps, DDR4 ddr4-example.json 16926880 ps) or from the option MLPS_DRAMSYS_TIMESCALE.
+name: DramsysRs
+suggested_level: dramsys
+port: 50054
+profile: 2
+driver: lineproto
+lineproto:
+  command: [java, -Dmlps.dramsys.mode=dramsys, -Dmlps.dramsys.rate=1.08106385219552,
+            -Dmlps.dramsys.cmd=/opt/dramsys/bin/mlps-dramsys-harness,
+            -Dmlps.dramsys.config=/opt/dramsys/configs/ddr3-example.json,
+            -Dmlps.dramsys.accessesPerDemand=1000, -Dmlps.dramsys.stride=64,
+            -Dmlps.dramsys.timeScale=57651.2771393045, -Dmlps.dramsys.startTimeoutMs=120000,
+            -Dmlps.dramsys.timeScale.ddr4-example.json=54647.6811852003,
+            -Dmlps.dramsys.cmdTimeoutMs=120000,
+            -cp, /opt/mlps/classes, de.fzi.mlps.wrapper.dramsysrs.DramsysRsMain]
+  cwd: /opt/mlps
+  startup_timeout_s: 180
+environment: {}
+properties:
+  fidelity: dramsys
+  # E39: job descriptor with the memory demand; levels without it ignore memory
+  mlps.format.submitJob: float64le:id,rawDemand,memBytes
+  resolves: throughput,contention,memory
+slots: 1

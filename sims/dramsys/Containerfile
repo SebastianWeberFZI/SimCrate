@@ -1,0 +1,43 @@
+# sim-dramsys: DramsysRs (DRAMSys, SystemC TLM) behind simulator API v1.
+# The build context is the repo root.
+#
+# The base is the DRAMSys image of the Eclipse prototype (DRAMSYS_IMAGE,
+# default localhost/mlps/dramsys) with the MLPS TLM harness. If it is missing,
+# deploy/build.* first builds it from sims/dramsys/base (taken over from
+# containers/dramsys). On top come the Java child DramsysRsMain (pinned in
+# SOURCE.sha256) and the sim host; the harness runs in the same container.
+ARG BASE_REGISTRY=docker.io/library
+ARG DRAMSYS_IMAGE=localhost/simcrate/dramsys:latest
+
+FROM ${BASE_REGISTRY}/eclipse-temurin:17-jdk AS child
+WORKDIR /src
+COPY sims/dramsys/ sims/dramsys/
+RUN cd sims/dramsys && sha256sum -c SOURCE.sha256 \
+    && mkdir -p /out/classes && javac -nowarn -d /out/classes $(find src -name '*.java')
+
+FROM ${BASE_REGISTRY}/python:3.12-slim AS simhost
+WORKDIR /src
+COPY api/ api/
+COPY simhost/ simhost/
+RUN pip install --no-cache-dir grpcio-tools==1.84.0 \
+    && sh simhost/gen_proto.sh \
+    && pip wheel --no-cache-dir --no-deps --wheel-dir /wheels ./simhost
+
+FROM ${BASE_REGISTRY}/eclipse-temurin:17-jre AS jre
+
+FROM ${DRAMSYS_IMAGE}
+LABEL org.opencontainers.image.source="https://github.com/SebastianWeberFZI/SimCrate" \
+      org.opencontainers.image.title="simcrate-sim-dramsys" \
+      org.opencontainers.image.description="SimCrate service dramsys: DramsysRs (DRAMSys, SystemC TLM) behind simulator API v1"
+USER root
+COPY --from=jre /opt/java/openjdk /opt/java/openjdk
+ENV JAVA_HOME=/opt/java/openjdk PATH=/opt/java/openjdk/bin:$PATH:/opt/simhost/bin
+COPY sims/common/install-simhost.sh /tmp/install-simhost.sh
+COPY --from=simhost /wheels /tmp/wheels
+RUN sh /tmp/install-simhost.sh /tmp/wheels && rm -rf /tmp/wheels /tmp/install-simhost.sh
+COPY --from=child /out/classes /opt/mlps/classes
+COPY sims/dramsys/simhost.yaml /opt/mlps/simhost.yaml
+RUN test -x /opt/dramsys/bin/mlps-dramsys-harness
+WORKDIR /opt/mlps
+EXPOSE 50054
+ENTRYPOINT ["/opt/simhost/bin/mlps-simhost", "--config", "/opt/mlps/simhost.yaml"]

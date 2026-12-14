@@ -1,0 +1,45 @@
+# sim-renode: RenodeRs (instruction-accurate timing in Renode) behind
+# simulator API v1. The build context is the repo root.
+#
+# The base is the Renode image of the Eclipse prototype (RENODE_IMAGE, default
+# localhost/mlps/renode). If it is missing, deploy/build.* first builds it from
+# sims/renode/base (Dockerfile taken over from containers/renode). On top come
+# the Java child RenodeRsMain, guest ELF and platform (as in
+# RenodeRsContainer.fmu, pinned in SOURCE.sha256) and the sim host.
+ARG BASE_REGISTRY=docker.io/library
+ARG RENODE_IMAGE=localhost/simcrate/renode:latest
+
+FROM ${BASE_REGISTRY}/eclipse-temurin:17-jdk AS child
+WORKDIR /src
+COPY sims/renode/ sims/renode/
+RUN cd sims/renode && sha256sum -c SOURCE.sha256 \
+    && mkdir -p /out/classes && javac -nowarn -d /out/classes $(find src -name '*.java')
+
+FROM ${BASE_REGISTRY}/python:3.12-slim AS simhost
+WORKDIR /src
+COPY api/ api/
+COPY simhost/ simhost/
+RUN pip install --no-cache-dir grpcio-tools==1.84.0 \
+    && sh simhost/gen_proto.sh \
+    && pip wheel --no-cache-dir --no-deps --wheel-dir /wheels ./simhost
+
+FROM ${BASE_REGISTRY}/eclipse-temurin:17-jre AS jre
+
+FROM ${RENODE_IMAGE}
+LABEL org.opencontainers.image.source="https://github.com/SebastianWeberFZI/SimCrate" \
+      org.opencontainers.image.title="simcrate-sim-renode" \
+      org.opencontainers.image.description="SimCrate service renode: RenodeRs (Renode 1.16.1) behind simulator API v1"
+USER root
+COPY --from=jre /opt/java/openjdk /opt/java/openjdk
+ENV JAVA_HOME=/opt/java/openjdk PATH=/opt/java/openjdk/bin:$PATH:/opt/simhost/bin
+COPY sims/common/install-simhost.sh /tmp/install-simhost.sh
+COPY --from=simhost /wheels /tmp/wheels
+RUN sh /tmp/install-simhost.sh /tmp/wheels && rm -rf /tmp/wheels /tmp/install-simhost.sh
+COPY --from=child /out/classes /opt/mlps/classes
+COPY sims/renode/runtime/ /opt/mlps/
+COPY sims/renode/renode-mlps.sh /usr/local/bin/renode-mlps
+COPY sims/renode/simhost.yaml /opt/mlps/simhost.yaml
+RUN sed -i 's/\r$//' /usr/local/bin/renode-mlps && chmod +x /usr/local/bin/renode-mlps
+WORKDIR /opt/mlps
+EXPOSE 50053
+ENTRYPOINT ["/opt/simhost/bin/mlps-simhost", "--config", "/opt/mlps/simhost.yaml"]

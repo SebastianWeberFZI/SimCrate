@@ -1,0 +1,26 @@
+# sim-gem5: Gem5Rs - service time from gem5/util-tlm (R7/D68)
+# Properties as in resources/launch.cmd of Gem5Rs.fmu in the Eclipse prototype; the
+# driver runs in the same container (gem5-driver.sh instead of gem5-container.cmd).
+# E55/E57: template-caches.ini is calibrated on its smoke batch "worker-ws 1000 64 4096"
+# (36872000 ticks, build report line "gem5 cache smoke"): (1/rate) / (ticks * 1e-12).
+name: Gem5Rs
+suggested_level: gem5
+port: 50055
+profile: 2
+driver: lineproto
+lineproto:
+  command: [java, -Dmlps.gem5.mode=gem5, -Dmlps.gem5.rate=1.08106385219552,
+            -Dmlps.gem5.cmd=/opt/mlps/gem5-driver.sh, -Dmlps.gem5.unitsPerDemand=1000,
+            -Dmlps.gem5.stride=64, -Dmlps.gem5.timeScale=874.84252300576,
+            -Dmlps.gem5.timeScale.template-caches.ini=25087.186529077415,
+            -Dmlps.gem5.startTimeoutMs=120000, -Dmlps.gem5.cmdTimeoutMs=600000,
+            -cp, /opt/mlps/classes, de.fzi.mlps.wrapper.gem5rs.Gem5RsMain]
+  cwd: /opt/mlps
+  startup_timeout_s: 300
+environment: {}
+properties:
+  fidelity: gem5
+  # E39: job descriptor with the memory demand; levels without it ignore memory
+  mlps.format.submitJob: float64le:id,rawDemand,memBytes
+  resolves: throughput,contention,microarchitecture
+slots: 1

@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<measuringpoint:MeasuringPointRepository xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:measuringpoint="http://palladiosimulator.org/EDP2/MeasuringPoint/1.0" xmlns:pcmmeasuringpoint="http://palladiosimulator.org/PCM/MeasuringPoint/1.0">
+  <measuringPoints xsi:type="pcmmeasuringpoint:UsageScenarioMeasuringPoint">
+    <usageScenario href="default.usagemodel#_LPnI8CHdEd6lJo4DCALHMw"/>
+  </measuringPoints>
+  <measuringPoints xsi:type="pcmmeasuringpoint:ActiveResourceMeasuringPoint">
+    <activeResource href="My.resourceenvironment#_ssJ0QYr-EeG0c6Q1F-wA1Q"/>
+  </measuringPoints>
+  <measuringPoints xsi:type="pcmmeasuringpoint:UsageScenarioMeasuringPoint">
+    <usageScenario href="fallstudie.usagemodel#_fs0Scenario0000000000001"/>
+  </measuringPoints></measuringpoint:MeasuringPointRepository>
+

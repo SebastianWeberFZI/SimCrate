@@ -1,0 +1,11 @@
+.git
+.venv
+results
+setup.log
+setup-report.txt
+**/__pycache__
+**/*.egg-info
+simhost/src/mlps
+sims/coarse/build
+slingshot/build
+slingshot/mirror/*.part

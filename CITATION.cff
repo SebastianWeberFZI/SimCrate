@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use SimCrate, please cite it as below."
+title: "SimCrate: Heterogeneous Simulators as Containerized FMI 3.0 Co-Simulation Services"
+type: software
+authors:
+  - family-names: Weber
+    given-names: Sebastian
+    affiliation: "FZI Research Center for Information Technology"
+version: "1.0.0"
+license: EPL-2.0
+repository-code: "https://github.com/SebastianWeberFZI/SimCrate"
+keywords:
+  - simulation as a service
+  - co-simulation
+  - FMI 3.0
+  - containers
+  - performance simulation

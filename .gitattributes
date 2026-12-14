@@ -1,0 +1,9 @@
+# Models byte-exact as in the predecessor (line endings, BOM)
+models/** -text
+# Built in containers or checked by SHA-256 (SOURCE.sha256, lock.json):
+# bytes as committed, even with core.autocrlf=true
+sims/** -text
+slingshot/** -text
+tools/p2/** -text
+*.sh text eol=lf
+*.ps1 text eol=crlf

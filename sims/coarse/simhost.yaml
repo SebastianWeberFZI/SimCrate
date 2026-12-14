@@ -1,0 +1,14 @@
+# sim-coarse: MlpsQueueingRs (processor sharing, optional EWMA after C7/D50)
+name: MlpsQueueingRs
+suggested_level: coarse
+port: 50051
+profile: 2
+driver: fmi3
+fmi3:
+  library: /opt/mlps/MlpsQueueingRs.so
+  model_identifier: MlpsQueueingRs
+  instantiation_token: "{4d4c5053-5152-7330-0000-000000000001}"
+environment: {}
+properties:
+  fidelity: coarse
+  resolves: throughput

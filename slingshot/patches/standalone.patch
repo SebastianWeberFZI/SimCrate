@@ -1,0 +1,987 @@
+Standalone changes to Palladio-Analyzer-Slingshot (E12, E62).
+
+Upstream: https://github.com/PalladioSimulator/Palladio-Analyzer-Slingshot.git
+          commit 8bf9adc0a85e75e8043f3aa696be010708070429
+Applying this patch to that commit (git apply --index) gives the Git tree named by
+SLINGSHOT_TREE in ../fork.env; slingshot/build.sh checks it.
+
+The patch holds only the standalone changes plus the unchanged context lines that git needs
+to apply them; Slingshot itself is not part of this repository. (At that commit the upstream
+repository states no license of its own.)
+
+Contents: the bundle org.palladiosimulator.analyzer.slingshot.standalone (start without
+Eclipse/OSGi, class path extension registry, CSV recorder), Slingshot.startStandalone()
+in the core bundle, and the branch choice in common.utils from the seeded random
+generator of the stochastic expressions instead of Math.random().
+
+diff --git a/bundles/org.palladiosimulator.analyzer.slingshot.behavior.generalsimulationconfiguration/META-INF/MANIFEST.MF b/bundles/org.palladiosimulator.analyzer.slingshot.behavior.generalsimulationconfiguration/META-INF/MANIFEST.MF
+index 638fb9d..a14fd4a 100644
+--- a/bundles/org.palladiosimulator.analyzer.slingshot.behavior.generalsimulationconfiguration/META-INF/MANIFEST.MF
++++ b/bundles/org.palladiosimulator.analyzer.slingshot.behavior.generalsimulationconfiguration/META-INF/MANIFEST.MF
+@@ -8,5 +8,6 @@ Automatic-Module-Name: org.palladiosimulator.analyzer.slingshot.behavior.general
+ Bundle-RequiredExecutionEnvironment: JavaSE-21
+ Require-Bundle: de.uka.ipd.sdq.probfunction.math,
+  de.uka.ipd.sdq.simucomframework.variables,
++ de.uka.ipd.sdq.simucomframework.core,
+  org.apache.log4j;bundle-version="1.2.15",
+  org.palladiosimulator.analyzer.slingshot.core
+diff --git a/bundles/org.palladiosimulator.analyzer.slingshot.behavior.generalsimulationconfiguration/src/org/palladiosimulator/analyzer/slingshot/behavior/generalsimulationconfiguration/GeneralSimulationConfigurationBehavior.java b/bundles/org.palladiosimulator.analyzer.slingshot.behavior.generalsimulationconfiguration/src/org/palladiosimulator/analyzer/slingshot/behavior/generalsimulationconfiguration/GeneralSimulationConfigurationBehavior.java
+index ddc536e..cee8dec 100644
+--- a/bundles/org.palladiosimulator.analyzer.slingshot.behavior.generalsimulationconfiguration/src/org/palladiosimulator/analyzer/slingshot/behavior/generalsimulationconfiguration/GeneralSimulationConfigurationBehavior.java
++++ b/bundles/org.palladiosimulator.analyzer.slingshot.behavior.generalsimulationconfiguration/src/org/palladiosimulator/analyzer/slingshot/behavior/generalsimulationconfiguration/GeneralSimulationConfigurationBehavior.java
+@@ -7,6 +7,7 @@ import org.palladiosimulator.analyzer.slingshot.core.extension.SimulationBehavio
+ 
+ import de.uka.ipd.sdq.probfunction.math.IProbabilityFunctionFactory;
+ import de.uka.ipd.sdq.probfunction.math.impl.ProbabilityFunctionFactoryImpl;
++import de.uka.ipd.sdq.simucomframework.core.SimuComConfig;
+ import de.uka.ipd.sdq.simucomframework.variables.cache.StoExCache;
+ 
+ /**
+@@ -22,15 +23,24 @@ public class GeneralSimulationConfigurationBehavior implements SimulationBehavio
+ 	private final static Logger LOGGER = Logger.getLogger(GeneralSimulationConfigurationBehavior.class);
+ 	
+ 	@Inject
+-	public GeneralSimulationConfigurationBehavior() {
+-		this.initializeStoExCache();
++	public GeneralSimulationConfigurationBehavior(final SimuComConfig config) {
++		this.initializeStoExCache(config);
+ 	}
+ 	
+ 	/**
+ 	 * Initializes the ProbFunction and StoExCache.
++	 * 
++	 * <p>
++	 * The probability function factory gets the random generator of the
++	 * simulation configuration, as in SimuCom. Only this generator honors the
++	 * "fixed seed" setting of the launch configuration; without it, two runs
++	 * with the same seed draw different numbers. It has to be set before the
++	 * first stochastic expression is evaluated, which is why this happens here,
++	 * in the first behavior to be created.
+ 	 */
+-	private void initializeStoExCache() {
++	private void initializeStoExCache(final SimuComConfig config) {
+ 		final IProbabilityFunctionFactory probabilityFunctionFactory = ProbabilityFunctionFactoryImpl.getInstance();
++		probabilityFunctionFactory.setRandomGenerator(config.getRandomGenerator());
+ 		StoExCache.initialiseStoExCache(probabilityFunctionFactory);
+ 		LOGGER.info("Initialized probability function");
+ 	}
+diff --git a/bundles/org.palladiosimulator.analyzer.slingshot.common.utils/META-INF/MANIFEST.MF b/bundles/org.palladiosimulator.analyzer.slingshot.common.utils/META-INF/MANIFEST.MF
+index ecec268..75f7784 100644
+--- a/bundles/org.palladiosimulator.analyzer.slingshot.common.utils/META-INF/MANIFEST.MF
++++ b/bundles/org.palladiosimulator.analyzer.slingshot.common.utils/META-INF/MANIFEST.MF
+@@ -8,6 +8,7 @@ Automatic-Module-Name: org.palladiosimulator.analyzer.slingshot.common.utils
+ Bundle-RequiredExecutionEnvironment: JavaSE-21
+ Require-Bundle: org.apache.log4j,
+  de.uka.ipd.sdq.simucomframework.variables,
++ de.uka.ipd.sdq.probfunction.math,
+  org.palladiosimulator.pcm,
+  org.palladiosimulator.analyzer.slingshot.core,
+  com.google.guava;bundle-version="30.1.0",
+diff --git a/bundles/org.palladiosimulator.analyzer.slingshot.common.utils/src/org/palladiosimulator/analyzer/slingshot/common/utils/TransitionDeterminer.java b/bundles/org.palladiosimulator.analyzer.slingshot.common.utils/src/org/palladiosimulator/analyzer/slingshot/common/utils/TransitionDeterminer.java
+index 4acf20a..ad5d2c4 100644
+--- a/bundles/org.palladiosimulator.analyzer.slingshot.common.utils/src/org/palladiosimulator/analyzer/slingshot/common/utils/TransitionDeterminer.java
++++ b/bundles/org.palladiosimulator.analyzer.slingshot.common.utils/src/org/palladiosimulator/analyzer/slingshot/common/utils/TransitionDeterminer.java
+@@ -15,6 +15,7 @@ import org.palladiosimulator.pcm.usagemodel.BranchTransition;
+ import com.google.common.base.Preconditions;
+ 
+ import de.uka.ipd.sdq.simucomframework.variables.StackContext;
++import de.uka.ipd.sdq.simucomframework.variables.cache.StoExCache;
+ import de.uka.ipd.sdq.simucomframework.variables.stackframe.SimulatedStackframe;
+ 
+ /**
+@@ -159,7 +160,9 @@ public class TransitionDeterminer {
+ 		}
+ 
+ 		final double lastSum = summedProbabilityList.get(summedProbabilityList.size() - 1);
+-		final double randomNumber = Math.random(); // TODO: Use SimuCom Random instead
++		// The random generator of the stochastic expressions honors "fixed seed";
++		// Math.random() made every branch choice irreproducible.
++		final double randomNumber = StoExCache.singleton().getRandomGenerator().random();
+ 
+ 		int i = 0;
+ 		for (final Double sum : summedProbabilityList) {
+diff --git a/bundles/org.palladiosimulator.analyzer.slingshot.core/src/org/palladiosimulator/analyzer/slingshot/core/Slingshot.java b/bundles/org.palladiosimulator.analyzer.slingshot.core/src/org/palladiosimulator/analyzer/slingshot/core/Slingshot.java
+index b42c979..596b0de 100644
+--- a/bundles/org.palladiosimulator.analyzer.slingshot.core/src/org/palladiosimulator/analyzer/slingshot/core/Slingshot.java
++++ b/bundles/org.palladiosimulator.analyzer.slingshot.core/src/org/palladiosimulator/analyzer/slingshot/core/Slingshot.java
+@@ -66,6 +66,52 @@ public class Slingshot extends Plugin {
+ 		return bundle;
+ 	}
+ 
++	/**
++	 * Starts Slingshot without an OSGi framework (standalone mode).
++	 *
++	 * <p>
++	 * In OSGi, the framework calls {@link #start(BundleContext)}. Outside of
++	 * OSGi, nobody does, so {@link #getInstance()} stays {@code null}. This
++	 * method performs the same initialization. The Slingshot extensions are
++	 * still collected through the extension registry
++	 * ({@code Platform.getExtensionRegistry()}), so the caller has to install a
++	 * registry first, e.g. one that reads the {@code plugin.xml} files found on
++	 * the class path (see bundle
++	 * {@code org.palladiosimulator.analyzer.slingshot.standalone}).
++	 *
++	 * @return the started instance
++	 * @throws IllegalStateException if Slingshot is already running
++	 */
++	public static synchronized Slingshot startStandalone() {
++		if (bundle != null) {
++			throw new IllegalStateException("Slingshot is already running");
++		}
++		final Slingshot slingshot = new Slingshot();
++		bundle = slingshot;
++		try {
++			slingshot.injectionHolder = new InjectorHolder();
++		} catch (final RuntimeException e) {
++			bundle = null;
++			throw e;
++		}
++		LOGGER.debug("Slingshot started (standalone)");
++		return slingshot;
++	}
++
++	/**
++	 * Counterpart of {@link #startStandalone()}: forgets the instance, its
++	 * extensions and its injector. A later {@link #startStandalone()} starts
++	 * from scratch.
++	 */
++	public static synchronized void stopStandalone() {
++		if (bundle != null) {
++			bundle.extensions = null;
++			bundle.injectionHolder = null;
++			bundle = null;
++			LOGGER.debug("Slingshot ended (standalone)");
++		}
++	}
++
+ 	public SystemDriver getSystemDriver() {
+ 		return injectionHolder.getInstance(SystemDriver.class); // TODO
+ 	}
+diff --git a/bundles/org.palladiosimulator.analyzer.slingshot.standalone/.classpath b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/.classpath
+new file mode 100644
+index 0000000..751c8f2
+--- /dev/null
++++ b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/.classpath
+@@ -0,0 +1,7 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<classpath>
++	<classpathentry kind="src" path="src"/>
++	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
++	<classpathentry kind="con" path="org.eclipse.pde.core.requiredPlugins"/>
++	<classpathentry kind="output" path="bin"/>
++</classpath>
+diff --git a/bundles/org.palladiosimulator.analyzer.slingshot.standalone/.project b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/.project
+new file mode 100644
+index 0000000..313f687
+--- /dev/null
++++ b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/.project
+@@ -0,0 +1,28 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<projectDescription>
++	<name>org.palladiosimulator.analyzer.slingshot.standalone</name>
++	<comment></comment>
++	<projects>
++	</projects>
++	<buildSpec>
++		<buildCommand>
++			<name>org.eclipse.jdt.core.javabuilder</name>
++			<arguments>
++			</arguments>
++		</buildCommand>
++		<buildCommand>
++			<name>org.eclipse.pde.ManifestBuilder</name>
++			<arguments>
++			</arguments>
++		</buildCommand>
++		<buildCommand>
++			<name>org.eclipse.pde.SchemaBuilder</name>
++			<arguments>
++			</arguments>
++		</buildCommand>
++	</buildSpec>
++	<natures>
++		<nature>org.eclipse.pde.PluginNature</nature>
++		<nature>org.eclipse.jdt.core.javanature</nature>
++	</natures>
++</projectDescription>
+diff --git a/bundles/org.palladiosimulator.analyzer.slingshot.standalone/.settings/org.eclipse.jdt.core.prefs b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/.settings/org.eclipse.jdt.core.prefs
+new file mode 100644
+index 0000000..1e0cb16
+--- /dev/null
++++ b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/.settings/org.eclipse.jdt.core.prefs
+@@ -0,0 +1,15 @@
++eclipse.preferences.version=1
++org.eclipse.jdt.core.compiler.codegen.inlineJsrBytecode=enabled
++org.eclipse.jdt.core.compiler.codegen.methodParameters=do not generate
++org.eclipse.jdt.core.compiler.codegen.targetPlatform=21
++org.eclipse.jdt.core.compiler.codegen.unusedLocal=preserve
++org.eclipse.jdt.core.compiler.compliance=21
++org.eclipse.jdt.core.compiler.debug.lineNumber=generate
++org.eclipse.jdt.core.compiler.debug.localVariable=generate
++org.eclipse.jdt.core.compiler.debug.sourceFile=generate
++org.eclipse.jdt.core.compiler.problem.assertIdentifier=error
++org.eclipse.jdt.core.compiler.problem.enablePreviewFeatures=disabled
++org.eclipse.jdt.core.compiler.problem.enumIdentifier=error
++org.eclipse.jdt.core.compiler.problem.reportPreviewFeatures=warning
++org.eclipse.jdt.core.compiler.release=enabled
++org.eclipse.jdt.core.compiler.source=21
+diff --git a/bundles/org.palladiosimulator.analyzer.slingshot.standalone/META-INF/MANIFEST.MF b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/META-INF/MANIFEST.MF
+new file mode 100644
+index 0000000..ebc8e37
+--- /dev/null
++++ b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/META-INF/MANIFEST.MF
+@@ -0,0 +1,24 @@
++Manifest-Version: 1.0
++Bundle-ManifestVersion: 2
++Bundle-Name: Slingshot Standalone
++Bundle-SymbolicName: org.palladiosimulator.analyzer.slingshot.standalone;singleton:=true
++Bundle-Version: 1.0.0.qualifier
++Automatic-Module-Name: org.palladiosimulator.analyzer.slingshot.standalone
++Bundle-RequiredExecutionEnvironment: JavaSE-21
++Require-Bundle: org.palladiosimulator.analyzer.slingshot.core,
++ org.palladiosimulator.analyzer.slingshot.workflow,
++ org.palladiosimulator.analyzer.workflow,
++ de.uka.ipd.sdq.workflow,
++ de.uka.ipd.sdq.workflow.mdsd,
++ de.uka.ipd.sdq.simucomframework,
++ org.palladiosimulator.recorderframework,
++ org.palladiosimulator.measurementframework,
++ org.palladiosimulator.metricspec,
++ org.palladiosimulator.edp2,
++ org.eclipse.equinox.registry,
++ org.eclipse.equinox.common,
++ org.eclipse.core.runtime,
++ org.eclipse.emf.ecore,
++ org.eclipse.emf.ecore.xmi,
++ org.apache.log4j
++Export-Package: org.palladiosimulator.analyzer.slingshot.standalone
+diff --git a/bundles/org.palladiosimulator.analyzer.slingshot.standalone/README.md b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/README.md
+new file mode 100644
+index 0000000..3a77d97
+--- /dev/null
++++ b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/README.md
+@@ -0,0 +1,50 @@
++# Slingshot standalone
++
++Runs a Slingshot simulation on a plain class path: no Eclipse, no OSGi
++framework, no workspace. The bundle is a regular plug-in as well, so it builds
++with Tycho like the other bundles, but it is not part of any feature.
++
++## How it works
++
++| Step | Eclipse launch | Standalone |
++|---|---|---|
++| Extension registry | Equinox | `ClasspathExtensionRegistry`: `EcorePlugin.ExtensionProcessor` reads every `plugin.xml` on the class path |
++| EMF packages, URI mappings | OSGi + EMF plug-in | `EmfStandalone`: `platform:/plugin/<bundle>/` points to the jar, `uri_mapping` targets are resolved |
++| Slingshot instance | `Slingshot.start(BundleContext)` | `Slingshot.startStandalone()` / `stopStandalone()` |
++| Models | launch tabs + `LoadModelIntoBlackboardJob` | the same jobs, model files from the command line |
++| Simulation | `SimulationJob` | the same `SimulationJob` |
++| Results | EDP2 | `CsvRecorder` ("Slingshot Standalone CSV"), one file per measuring point and metric |
++
++Launch attributes use the same keys and value types as a `.launch` file:
++`String` for text attributes, `Boolean` for boolean ones
++(`SimuComConfig.USE_FIXED_SEED` etc.).
++
++## Command line
++
++```
++java -cp <all bundle jars> org.palladiosimulator.analyzer.slingshot.standalone.SlingshotStandalone \
++  --model default.allocation --model my.usagemodel --model my.monitorrepository \
++  --simTime 20000 --seed 0 --out results
++```
++
++| Option | Meaning |
++|---|---|
++| `--model <file>` | model file, repeatable (allocation, usage model, monitor repository, ...) |
++| `--simTime <s>` | maximum simulation time |
++| `--maxMeasurements <n>` | maximum number of measurements (`-1` = unlimited) |
++| `--seed <n>` | fixed seed; the six seeds are `n` ... `n+5` |
++| `--out <dir>` | directory for the CSV files (default `results`) |
++| `--project <name>=<dir>` | maps `platform:/resource/<name>/` to a directory |
++| `--set <key>=<value>` | any other launch attribute (`true`/`false` become `Boolean`) |
++
++The class path needs the Slingshot bundles and their dependencies as jars.
++`org.palladiosimulator.analyzer.slingshot.behavior.spd.adjustment` needs the
++QVTo transformations of `org.palladiosimulator.spd.semantic.transformations`;
++without that bundle, the simulation needs a binding for
++`org.palladiosimulator.semanticspd.Configuration` from another module.
++
++## Reproducibility
++
++With `--seed`, two runs of the same models produce byte-identical CSV files,
++also when several runs share one JVM (`SlingshotStandalone.run` can be called
++repeatedly).
+diff --git a/bundles/org.palladiosimulator.analyzer.slingshot.standalone/build.properties b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/build.properties
+new file mode 100644
+index 0000000..e9863e2
+--- /dev/null
++++ b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/build.properties
+@@ -0,0 +1,5 @@
++source.. = src/
++output.. = bin/
++bin.includes = META-INF/,\
++               .,\
++               plugin.xml
+diff --git a/bundles/org.palladiosimulator.analyzer.slingshot.standalone/plugin.xml b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/plugin.xml
+new file mode 100644
+index 0000000..9e9fb17
+--- /dev/null
++++ b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/plugin.xml
+@@ -0,0 +1,14 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<?eclipse version="3.4"?>
++<plugin>
++   <!-- Simple recorder for standalone runs: one CSV file per measuring point and metric. -->
++   <extension
++         id="org.palladiosimulator.analyzer.slingshot.standalone.csv"
++         point="org.palladiosimulator.recorderframework.core">
++      <recorder
++            configurationFactory="org.palladiosimulator.analyzer.slingshot.standalone.CsvRecorderConfigurationFactory"
++            recorderImplementation="org.palladiosimulator.analyzer.slingshot.standalone.CsvRecorder"
++            name="Slingshot Standalone CSV">
++      </recorder>
++   </extension>
++</plugin>
+diff --git a/bundles/org.palladiosimulator.analyzer.slingshot.standalone/src/org/palladiosimulator/analyzer/slingshot/standalone/ClasspathBundles.java b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/src/org/palladiosimulator/analyzer/slingshot/standalone/ClasspathBundles.java
+new file mode 100644
+index 0000000..4698afc
+--- /dev/null
++++ b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/src/org/palladiosimulator/analyzer/slingshot/standalone/ClasspathBundles.java
+@@ -0,0 +1,60 @@
++package org.palladiosimulator.analyzer.slingshot.standalone;
++
++import java.io.IOException;
++import java.io.InputStream;
++import java.net.URI;
++import java.net.URL;
++import java.util.Collections;
++import java.util.Enumeration;
++import java.util.LinkedHashMap;
++import java.util.Map;
++import java.util.jar.Manifest;
++
++/**
++ * The OSGi bundles found on a plain class path.
++ *
++ * <p>
++ * Every class path entry (jar or directory) that carries a
++ * {@code META-INF/MANIFEST.MF} with a {@code Bundle-SymbolicName} counts as a
++ * bundle. Its root URL is used to resolve
++ * {@code platform:/plugin/<symbolic name>/...} URIs.
++ */
++public final class ClasspathBundles {
++
++	/** A bundle on the class path: symbolic name and the URL of its root. */
++	public record Bundle(String symbolicName, URL root) {
++	}
++
++	private ClasspathBundles() {
++	}
++
++	/** All bundles visible to the class loader, keyed by symbolic name (first one wins). */
++	public static Map<String, Bundle> scan(final ClassLoader loader) throws IOException {
++		final Map<String, Bundle> bundles = new LinkedHashMap<>();
++		final Enumeration<URL> manifests = loader.getResources("META-INF/MANIFEST.MF");
++		for (final URL manifestUrl : Collections.list(manifests)) {
++			final String name;
++			try (InputStream in = manifestUrl.openStream()) {
++				name = symbolicName(new Manifest(in).getMainAttributes().getValue("Bundle-SymbolicName"));
++			} catch (final IOException e) {
++				continue;
++			}
++			if (name == null || bundles.containsKey(name)) {
++				continue;
++			}
++			final String text = manifestUrl.toExternalForm();
++			final URL root = URI.create(text.substring(0, text.length() - "META-INF/MANIFEST.MF".length())).toURL();
++			bundles.put(name, new Bundle(name, root));
++		}
++		return bundles;
++	}
++
++	/** {@code org.foo;singleton:=true} becomes {@code org.foo}. */
++	static String symbolicName(final String header) {
++		if (header == null || header.isBlank()) {
++			return null;
++		}
++		final int semicolon = header.indexOf(';');
++		return (semicolon < 0 ? header : header.substring(0, semicolon)).trim();
++	}
++}
+diff --git a/bundles/org.palladiosimulator.analyzer.slingshot.standalone/src/org/palladiosimulator/analyzer/slingshot/standalone/ClasspathExtensionRegistry.java b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/src/org/palladiosimulator/analyzer/slingshot/standalone/ClasspathExtensionRegistry.java
+new file mode 100644
+index 0000000..ede8900
+--- /dev/null
++++ b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/src/org/palladiosimulator/analyzer/slingshot/standalone/ClasspathExtensionRegistry.java
+@@ -0,0 +1,72 @@
++package org.palladiosimulator.analyzer.slingshot.standalone;
++
++import java.io.IOException;
++import java.util.Map;
++
++import org.apache.log4j.Logger;
++import org.eclipse.core.runtime.IExtensionRegistry;
++import org.eclipse.core.runtime.RegistryFactory;
++import org.eclipse.emf.ecore.plugin.EcorePlugin;
++
++/**
++ * An Equinox extension registry without OSGi, filled from the
++ * {@code plugin.xml} files on the class path.
++ *
++ * <p>
++ * Slingshot and the Palladio libraries find their parts through the extension
++ * registry: Slingshot modules ({@code org.palladiosimulator.analyzer.slingshot}),
++ * recorders ({@code org.palladiosimulator.recorderframework.core}), calculator
++ * factories, EMF packages and URI mappings. Outside of OSGi,
++ * {@code Platform.getExtensionRegistry()} returns {@code null}.
++ *
++ * <p>
++ * EMF already ships the standalone machinery for this:
++ * {@link EcorePlugin.ExtensionProcessor#process(ClassLoader)} creates a
++ * registry, makes it the default one, adds every {@code plugin.xml} on the
++ * class path (with its {@code plugin.properties}), maps
++ * {@code platform:/plugin/<symbolic name>/} to the physical location and reads
++ * the EMF extension points. This class runs it once and remembers which bundles
++ * it saw. A second registry must not be created: every {@code plugin.xml} would
++ * then be contributed twice, and Slingshot would install every module twice.
++ */
++public final class ClasspathExtensionRegistry {
++
++	private static final Logger LOGGER = Logger.getLogger(ClasspathExtensionRegistry.class);
++	private static IExtensionRegistry registry;
++	private static Map<String, ClasspathBundles.Bundle> bundles;
++
++	private ClasspathExtensionRegistry() {
++	}
++
++	/**
++	 * Creates the registry once per JVM and makes it the default registry.
++	 *
++	 * @return the registry (the same instance on every further call)
++	 */
++	public static synchronized IExtensionRegistry install(final ClassLoader loader) throws IOException {
++		if (registry != null) {
++			return registry;
++		}
++		if (RegistryFactory.getRegistry() != null) {
++			throw new IllegalStateException("An extension registry is already installed (running in OSGi?)");
++		}
++		EcorePlugin.ExtensionProcessor.process(loader);
++		final IExtensionRegistry reg = RegistryFactory.getRegistry();
++		if (reg == null) {
++			throw new IllegalStateException("EMF did not install an extension registry");
++		}
++		bundles = ClasspathBundles.scan(loader);
++		registry = reg;
++		LOGGER.info("Standalone extension registry: " + bundles.size() + " bundles, "
++				+ reg.getExtensionPoints().length + " extension points");
++		return reg;
++	}
++
++	/** Bundles found by {@link #install(ClassLoader)}, keyed by symbolic name. */
++	public static synchronized Map<String, ClasspathBundles.Bundle> bundles() {
++		if (bundles == null) {
++			throw new IllegalStateException("install() has not been called");
++		}
++		return bundles;
++	}
++}
+diff --git a/bundles/org.palladiosimulator.analyzer.slingshot.standalone/src/org/palladiosimulator/analyzer/slingshot/standalone/CsvRecorder.java b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/src/org/palladiosimulator/analyzer/slingshot/standalone/CsvRecorder.java
+new file mode 100644
+index 0000000..1f62ad0
+--- /dev/null
++++ b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/src/org/palladiosimulator/analyzer/slingshot/standalone/CsvRecorder.java
+@@ -0,0 +1,143 @@
++package org.palladiosimulator.analyzer.slingshot.standalone;
++
++import java.io.BufferedWriter;
++import java.io.File;
++import java.io.IOException;
++import java.io.UncheckedIOException;
++import java.nio.charset.StandardCharsets;
++import java.nio.file.Files;
++import java.util.ArrayList;
++import java.util.List;
++import java.util.Locale;
++import java.util.concurrent.CopyOnWriteArrayList;
++
++import javax.measure.Measure;
++
++import org.palladiosimulator.measurementframework.MeasuringValue;
++import org.palladiosimulator.metricspec.MetricDescription;
++import org.palladiosimulator.metricspec.MetricSetDescription;
++import org.palladiosimulator.recorderframework.core.IRecorder;
++import org.palladiosimulator.recorderframework.core.config.IRecorderConfiguration;
++
++/**
++ * Writes every measurement of one measuring point and metric as a CSV row.
++ *
++ * <p>
++ * File name: {@code <measuring point>__<metric>.csv}, separator {@code ;},
++ * one column per base metric of the (tuple) metric, values in the unit of the
++ * measurement, written with {@link Double#toString(double)} so that every
++ * value survives a round trip exactly.
++ */
++public class CsvRecorder implements IRecorder {
++
++	private static final List<CsvRecorder> OPEN = new CopyOnWriteArrayList<>();
++
++	private BufferedWriter out;
++	private List<MetricDescription> columns;
++	private File file;
++
++	@Override
++	public void initialize(final IRecorderConfiguration configuration) {
++		final CsvRecorderConfigurationFactory.Configuration config = (CsvRecorderConfigurationFactory.Configuration) configuration;
++		final MetricDescription metric = config.getRecorderAcceptedMetric();
++		this.columns = baseMetrics(metric);
++		final String name = sanitize(config.getMeasuringPointName()) + "__" + sanitize(metric.getName())
++				+ ".csv";
++		this.file = new File(config.getDirectory(), name);
++		try {
++			Files.createDirectories(config.getDirectory().toPath());
++			this.out = Files.newBufferedWriter(this.file.toPath(), StandardCharsets.UTF_8);
++			final List<String> header = new ArrayList<>();
++			for (final MetricDescription c : this.columns) {
++				header.add(c.getName());
++			}
++			this.out.write(String.join(";", header));
++			this.out.newLine();
++		} catch (final IOException e) {
++			throw new UncheckedIOException("Cannot open " + this.file, e);
++		}
++		OPEN.add(this);
++	}
++
++	@Override
++	public void newMeasurementAvailable(final MeasuringValue measurement) {
++		writeData(measurement);
++	}
++
++	@Override
++	public synchronized void writeData(final MeasuringValue measurement) {
++		if (this.out == null) {
++			return;
++		}
++		final StringBuilder line = new StringBuilder();
++		for (int i = 0; i < this.columns.size(); i++) {
++			if (i > 0) {
++				line.append(';');
++			}
++			final Measure<?, ?> m = measurement.getMeasureForMetric(this.columns.get(i));
++			final Object v = m == null ? null : m.getValue();
++			line.append(v instanceof Number n ? Double.toString(n.doubleValue()) : String.valueOf(v));
++		}
++		try {
++			this.out.write(line.toString());
++			this.out.newLine();
++		} catch (final IOException e) {
++			throw new UncheckedIOException(e);
++		}
++	}
++
++	@Override
++	public synchronized void flush() {
++		if (this.out != null) {
++			try {
++				this.out.flush();
++			} catch (final IOException e) {
++				throw new UncheckedIOException(e);
++			}
++		}
++	}
++
++	@Override
++	public void preUnregister() {
++		close();
++	}
++
++	synchronized void close() {
++		if (this.out != null) {
++			try {
++				this.out.close();
++			} catch (final IOException ignored) {
++				// nothing left to do
++			}
++			this.out = null;
++		}
++		OPEN.remove(this);
++	}
++
++	/** Closes all recorders that are still open (end of a run). */
++	public static void closeAll() {
++		for (final CsvRecorder r : OPEN) {
++			r.close();
++		}
++	}
++
++	public File getFile() {
++		return this.file;
++	}
++
++	private static List<MetricDescription> baseMetrics(final MetricDescription metric) {
++		final List<MetricDescription> out = new ArrayList<>();
++		if (metric instanceof MetricSetDescription set) {
++			for (final MetricDescription sub : set.getSubsumedMetrics()) {
++				out.addAll(baseMetrics(sub));
++			}
++		} else {
++			out.add(metric);
++		}
++		return out;
++	}
++
++	private static String sanitize(final String s) {
++		return (s == null ? "unbenannt" : s).replaceAll("[^A-Za-z0-9._-]+", "_").toLowerCase(Locale.ROOT);
++	}
++}
+diff --git a/bundles/org.palladiosimulator.analyzer.slingshot.standalone/src/org/palladiosimulator/analyzer/slingshot/standalone/CsvRecorderConfigurationFactory.java b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/src/org/palladiosimulator/analyzer/slingshot/standalone/CsvRecorderConfigurationFactory.java
+new file mode 100644
+index 0000000..402ea5c
+--- /dev/null
++++ b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/src/org/palladiosimulator/analyzer/slingshot/standalone/CsvRecorderConfigurationFactory.java
+@@ -0,0 +1,65 @@
++package org.palladiosimulator.analyzer.slingshot.standalone;
++
++import java.io.File;
++import java.util.Map;
++
++import org.palladiosimulator.edp2.models.measuringpoint.MeasuringPoint;
++import org.palladiosimulator.recorderframework.core.config.AbstractRecorderConfiguration;
++import org.palladiosimulator.recorderframework.core.config.IRecorderConfiguration;
++import org.palladiosimulator.recorderframework.core.config.IRecorderConfigurationFactory;
++
++/**
++ * Configuration of the {@link CsvRecorder}. The output directory comes from the
++ * launch attribute {@value #OUTPUT_DIRECTORY} (default: {@code results} in the
++ * working directory).
++ */
++public class CsvRecorderConfigurationFactory implements IRecorderConfigurationFactory {
++
++	/** Launch attribute: directory for the CSV files. */
++	public static final String OUTPUT_DIRECTORY = "slingshot.standalone.outputDirectory";
++
++	private File directory = new File("results");
++
++	@Override
++	public void initialize(final Map<String, Object> configuration) {
++		final Object dir = configuration.get(OUTPUT_DIRECTORY);
++		if (dir != null && !dir.toString().isBlank()) {
++			this.directory = new File(dir.toString());
++		}
++	}
++
++	@Override
++	public IRecorderConfiguration createRecorderConfiguration(final Map<String, Object> configuration) {
++		// read from the map, as the EDP2 recorder does (getMeasuringPoint() is deprecated)
++		final Configuration result = new Configuration(this.directory,
++				(MeasuringPoint) configuration.get(AbstractRecorderConfiguration.MEASURING_POINT));
++		result.setConfiguration(configuration);
++		return result;
++	}
++
++	@Override
++	public void finalizeRecorderConfigurationFactory() {
++		CsvRecorder.closeAll();
++	}
++
++	/** Measuring point and metric (from the recorder framework) plus the output directory. */
++	public static final class Configuration extends AbstractRecorderConfiguration {
++
++		private final File directory;
++		private final MeasuringPoint point;
++
++		Configuration(final File directory, final MeasuringPoint point) {
++			this.directory = directory;
++			this.point = point;
++		}
++
++		public File getDirectory() {
++			return this.directory;
++		}
++
++		/** String representation of the measuring point, or {@code null} if there is none. */
++		public String getMeasuringPointName() {
++			return this.point == null ? null : this.point.getStringRepresentation();
++		}
++	}
++}
+diff --git a/bundles/org.palladiosimulator.analyzer.slingshot.standalone/src/org/palladiosimulator/analyzer/slingshot/standalone/EmfStandalone.java b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/src/org/palladiosimulator/analyzer/slingshot/standalone/EmfStandalone.java
+new file mode 100644
+index 0000000..28b36ad
+--- /dev/null
++++ b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/src/org/palladiosimulator/analyzer/slingshot/standalone/EmfStandalone.java
+@@ -0,0 +1,91 @@
++package org.palladiosimulator.analyzer.slingshot.standalone;
++
++import java.io.File;
++import java.util.Map;
++
++import org.apache.log4j.Logger;
++import org.eclipse.core.runtime.IConfigurationElement;
++import org.eclipse.core.runtime.IExtensionRegistry;
++import org.eclipse.emf.common.util.URI;
++import org.eclipse.emf.ecore.resource.Resource;
++import org.eclipse.emf.ecore.resource.URIConverter;
++import org.eclipse.emf.ecore.xmi.impl.XMIResourceFactoryImpl;
++
++/**
++ * EMF without Eclipse, on top of {@link ClasspathExtensionRegistry}.
++ *
++ * <p>
++ * Packages, resource factories and URI mappings are registered by
++ * {@code EcorePlugin.ExtensionProcessor} (see {@link ClasspathExtensionRegistry}).
++ * This class resolves {@code uri_mapping} targets of the form
++ * {@code platform:/plugin/<symbolic name>/...} (e.g. the one behind
++ * {@code pathmap://PCM_MODELS/}) to the jar in one step, so that model
++ * references resolve no matter how often the URI converter applies the map.
++ * {@code platform:/resource/<project>/} can be mapped to a directory with
++ * {@link #mapProject(String, File)}.
++ */
++public final class EmfStandalone {
++
++	private static final Logger LOGGER = Logger.getLogger(EmfStandalone.class);
++	private static boolean done;
++
++	private EmfStandalone() {
++	}
++
++	/** Idempotent. Requires {@link ClasspathExtensionRegistry#install(ClassLoader)}. */
++	public static synchronized void setup(final IExtensionRegistry registry) {
++		if (done) {
++			return;
++		}
++		final Map<URI, URI> uriMap = URIConverter.URI_MAP;
++		for (final ClasspathBundles.Bundle bundle : ClasspathExtensionRegistry.bundles().values()) {
++			uriMap.put(URI.createPlatformPluginURI(bundle.symbolicName() + "/", true),
++					URI.createURI(bundle.root().toExternalForm()));
++		}
++		int mappings = 0;
++		for (final IConfigurationElement e : registry.getConfigurationElementsFor("org.eclipse.emf.ecore.uri_mapping")) {
++			final String source = e.getAttribute("source");
++			final String target = e.getAttribute("target");
++			if (source == null || target == null) {
++				continue;
++			}
++			URI targetUri = URI.createURI(target);
++			if (targetUri.isRelative()) {
++				// relative to the contributing bundle
++				final ClasspathBundles.Bundle bundle = ClasspathExtensionRegistry.bundles()
++						.get(e.getContributor().getName());
++				if (bundle == null) {
++					continue;
++				}
++				targetUri = targetUri.resolve(URI.createURI(bundle.root().toExternalForm()));
++			}
++			uriMap.put(URI.createURI(source), resolvePlatformPlugin(targetUri, uriMap));
++			mappings++;
++		}
++		// Models without a registered extension (e.g. *.measuringpoint in some releases) are XMI.
++		Resource.Factory.Registry.INSTANCE.getExtensionToFactoryMap().putIfAbsent(Resource.Factory.Registry.DEFAULT_EXTENSION,
++				new XMIResourceFactoryImpl());
++		done = true;
++		LOGGER.info("EMF standalone: " + mappings + " URI mappings, "
++				+ ClasspathExtensionRegistry.bundles().size() + " platform:/plugin roots");
++	}
++
++	/** {@code platform:/resource/<project>/} points to {@code directory}. */
++	public static void mapProject(final String project, final File directory) {
++		URIConverter.URI_MAP.put(URI.createPlatformResourceURI(project + "/", true),
++				URI.createFileURI(directory.getAbsolutePath() + File.separator));
++	}
++
++	private static URI resolvePlatformPlugin(final URI uri, final Map<URI, URI> uriMap) {
++		if (!uri.isPlatformPlugin()) {
++			return uri;
++		}
++		for (final Map.Entry<URI, URI> m : uriMap.entrySet()) {
++			final String prefix = m.getKey().toString();
++			if (m.getKey().isPlatformPlugin() && uri.toString().startsWith(prefix)) {
++				return URI.createURI(m.getValue().toString() + uri.toString().substring(prefix.length()));
++			}
++		}
++		return uri;
++	}
++}
+diff --git a/bundles/org.palladiosimulator.analyzer.slingshot.standalone/src/org/palladiosimulator/analyzer/slingshot/standalone/SlingshotStandalone.java b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/src/org/palladiosimulator/analyzer/slingshot/standalone/SlingshotStandalone.java
+new file mode 100644
+index 0000000..518f7bb
+--- /dev/null
++++ b/bundles/org.palladiosimulator.analyzer.slingshot.standalone/src/org/palladiosimulator/analyzer/slingshot/standalone/SlingshotStandalone.java
+@@ -0,0 +1,164 @@
++package org.palladiosimulator.analyzer.slingshot.standalone;
++
++import java.io.File;
++import java.util.ArrayList;
++import java.util.HashMap;
++import java.util.List;
++import java.util.Map;
++
++import org.apache.log4j.Logger;
++import org.eclipse.core.runtime.IExtensionRegistry;
++import org.eclipse.core.runtime.IProgressMonitor;
++import org.eclipse.core.runtime.NullProgressMonitor;
++import org.eclipse.emf.common.util.URI;
++import org.palladiosimulator.analyzer.slingshot.core.Slingshot;
++import org.palladiosimulator.analyzer.slingshot.workflow.jobs.SimulationJob;
++import org.palladiosimulator.analyzer.workflow.core.ConstantsContainer;
++import org.palladiosimulator.analyzer.workflow.core.jobs.LoadModelIntoBlackboardJob;
++import org.palladiosimulator.analyzer.workflow.core.jobs.PreparePCMBlackboardPartitionJob;
++import org.palladiosimulator.analyzer.workflow.core.jobs.ResolveAllModelsOfPartitionJob;
++
++import de.uka.ipd.sdq.simucomframework.core.SimuComConfig;
++import de.uka.ipd.sdq.workflow.jobs.IBlackboardInteractingJob;
++import de.uka.ipd.sdq.workflow.jobs.SequentialBlackboardInteractingJob;
++import de.uka.ipd.sdq.workflow.mdsd.blackboard.MDSDBlackboard;
++
++/**
++ * Runs a Slingshot simulation without Eclipse and without OSGi.
++ *
++ * <p>
++ * The steps mirror the Eclipse launch ({@code SimulationLauncher} and
++ * {@code SimulationRootJob}): extension registry from the class path, EMF
++ * setup, Slingshot start, the PCM partition with the model files, then
++ * Slingshot's own {@link SimulationJob}. Launch attributes are the same keys
++ * and value types as in a {@code .launch} file ({@code String} for string
++ * attributes, {@code Boolean} for boolean attributes).
++ *
++ * <pre>
++ * java -cp &lt;jars&gt; org.palladiosimulator.analyzer.slingshot.standalone.SlingshotStandalone \
++ *   --model default.allocation --model fallstudie.usagemodel --model mlps.monitorrepository \
++ *   --simTime 10000 --seed 0 --out results
++ * </pre>
++ */
++public final class SlingshotStandalone {
++
++	private static final Logger LOGGER = Logger.getLogger(SlingshotStandalone.class);
++
++	private SlingshotStandalone() {
++	}
++
++	/** Registry and EMF once per JVM; returns the registry. */
++	public static IExtensionRegistry prepare() throws Exception {
++		final ClassLoader loader = SlingshotStandalone.class.getClassLoader();
++		final IExtensionRegistry registry = ClasspathExtensionRegistry.install(loader);
++		EmfStandalone.setup(registry);
++		return registry;
++	}
++
++	/** Loads the models into a fresh blackboard (PCM partition, shared libraries, all proxies resolved). */
++	public static MDSDBlackboard loadModels(final List<URI> models, final IProgressMonitor monitor) throws Exception {
++		final MDSDBlackboard blackboard = new MDSDBlackboard();
++		final SequentialBlackboardInteractingJob<MDSDBlackboard> load = new SequentialBlackboardInteractingJob<>(
++				"Load PCM models", false);
++		load.add(new PreparePCMBlackboardPartitionJob());
++		for (final URI model : models) {
++			load.add(new LoadModelIntoBlackboardJob(model, ConstantsContainer.DEFAULT_PCM_INSTANCE_PARTITION_ID));
++		}
++		load.add(new ResolveAllModelsOfPartitionJob(ConstantsContainer.DEFAULT_PCM_INSTANCE_PARTITION_ID));
++		load.setBlackboard(blackboard);
++		load.execute(monitor);
++		return blackboard;
++	}
++
++	/**
++	 * One simulation run with Slingshot's default simulation driver.
++	 *
++	 * @param models     model files (allocation, usage model, monitor repository, ...)
++	 * @param attributes launch attributes
++	 */
++	public static void run(final List<URI> models, final Map<String, Object> attributes, final IProgressMonitor monitor)
++			throws Exception {
++		prepare();
++		Slingshot.startStandalone();
++		try {
++			final SimuComConfig config = new SimuComConfig(attributes, false);
++			final MDSDBlackboard blackboard = loadModels(models, monitor);
++			final IBlackboardInteractingJob<MDSDBlackboard> job = new SimulationJob(config);
++			job.setBlackboard(blackboard);
++			job.execute(monitor);
++			config.getRecorderConfigurationFactory().finalizeRecorderConfigurationFactory();
++		} finally {
++			Slingshot.stopStandalone();
++		}
++	}
++
++	/** Launch attributes with the defaults of the Eclipse launch dialog. */
++	public static Map<String, Object> defaultAttributes() {
++		final Map<String, Object> a = new HashMap<>();
++		a.put(SimuComConfig.SIMULATION_TIME, "150000");
++		a.put(SimuComConfig.MAXIMUM_MEASUREMENT_COUNT, "-1");
++		a.put(SimuComConfig.EXPERIMENT_RUN, SimuComConfig.DEFAULT_EXPERIMENT_RUN);
++		a.put(SimuComConfig.VARIATION_ID, SimuComConfig.DEFAULT_VARIATION_NAME);
++		a.put(SimuComConfig.SIMULATOR_ID, SimuComConfig.DEFAULT_SIMULATOR_ID);
++		a.put(SimuComConfig.PERSISTENCE_RECORDER_NAME, "Slingshot Standalone CSV");
++		a.put(SimuComConfig.USE_FIXED_SEED, Boolean.FALSE);
++		a.put(SimuComConfig.VERBOSE_LOGGING, Boolean.FALSE);
++		a.put(SimuComConfig.SHOULD_THROW_EXCEPTION, Boolean.TRUE);
++		a.put(SimuComConfig.SIMULATE_FAILURES, Boolean.FALSE);
++		a.put(SimuComConfig.SIMULATE_LINKING_RESOURCES, Boolean.FALSE);
++		a.put(SimuComConfig.USE_CONFIDENCE, Boolean.FALSE);
++		a.put(SimuComConfig.CONFIDENCE_LEVEL, "95");
++		a.put(SimuComConfig.CONFIDENCE_HALFWIDTH, "10");
++		a.put(SimuComConfig.CONFIDENCE_MODELELEMENT_NAME, "");
++		a.put(SimuComConfig.CONFIDENCE_MODELELEMENT_URI, "");
++		a.put(SimuComConfig.CONFIDENCE_USE_AUTOMATIC_BATCHES, Boolean.TRUE);
++		a.put(SimuComConfig.CONFIDENCE_BATCH_SIZE, "200");
++		a.put(SimuComConfig.CONFIDENCE_MIN_NUMBER_OF_BATCHES, "60");
++		return a;
++	}
++
++	public static void main(final String[] args) throws Exception {
++		final List<URI> models = new ArrayList<>();
++		final Map<String, Object> attributes = defaultAttributes();
++		for (int i = 0; i < args.length; i++) {
++			switch (args[i]) {
++			case "--model" -> models.add(URI.createFileURI(new File(args[++i]).getAbsolutePath()));
++			case "--simTime" -> attributes.put(SimuComConfig.SIMULATION_TIME, args[++i]);
++			case "--maxMeasurements" -> attributes.put(SimuComConfig.MAXIMUM_MEASUREMENT_COUNT, args[++i]);
++			case "--seed" -> {
++				final long base = Long.parseLong(args[++i]);
++				attributes.put(SimuComConfig.USE_FIXED_SEED, Boolean.TRUE);
++				for (int s = 0; s < 6; s++) {
++					attributes.put(SimuComConfig.FIXED_SEED_PREFIX + s, Long.toString(base + s));
++				}
++			}
++			case "--out" -> attributes.put(CsvRecorderConfigurationFactory.OUTPUT_DIRECTORY, args[++i]);
++			case "--project" -> {
++				final String[] kv = args[++i].split("=", 2);
++				EmfStandalone.mapProject(kv[0], new File(kv[1]));
++			}
++			case "--set" -> {
++				final String[] kv = args[++i].split("=", 2);
++				attributes.put(kv[0], "true".equals(kv[1]) || "false".equals(kv[1]) ? Boolean.valueOf(kv[1]) : kv[1]);
++			}
++			default -> throw new IllegalArgumentException("Unknown option: " + args[i]);
++			}
++		}
++		if (models.isEmpty()) {
++			System.err.println("At least one --model is required.");
++			System.exit(2);
++		}
++		final long t0 = System.nanoTime();
++		int exit = 0;
++		try {
++			run(models, attributes, new NullProgressMonitor());
++			LOGGER.info(String.format("Simulation finished in %.1f s", (System.nanoTime() - t0) / 1e9));
++		} catch (final Exception e) {
++			LOGGER.error("Simulation failed", e);
++			exit = 1;
++		}
++		// Libraries started during the run leave non-daemon threads behind (as in Eclipse, where the
++		// platform ends the JVM). A command line run ends here.
++		System.exit(exit);
++	}
++}
+diff --git a/bundles/pom.xml b/bundles/pom.xml
+index 4194e65..9f9a461 100644
+--- a/bundles/pom.xml
++++ b/bundles/pom.xml
+@@ -18,6 +18,7 @@
+   	<module>org.palladiosimulator.analyzer.slingshot.eventdriver.annotationprocessor</module>
+   	<module>org.palladiosimulator.analyzer.slingshot.ui.events</module>
+   	<module>org.palladiosimulator.analyzer.slingshot.workflow.events</module>
++  	<module>org.palladiosimulator.analyzer.slingshot.standalone</module>
+ 
+     <!-- PCM-Core modules -->
+     <module>org.palladiosimulator.analyzer.slingshot.behavior.generalsimulationconfiguration</module>

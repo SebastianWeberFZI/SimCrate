@@ -1,0 +1,141 @@
+// MLPS simulator API v1 - a resource simulator as a network service.
+//
+// The API is the existing `SystemSimulator` facade of the Eclipse prototype
+// (initialize, submit, advanceTo, nextEventTime, extractState, injectState,
+// close), tailored to one call per bridged event:
+//
+//   Eclipse prototype (in-process)         Standalone (this service)
+//   ------------------------------         -------------------------
+//   initialize(input)                      Open
+//   submit(event, t) + advanceTo(t)        Step(advance_to = t, submit = [job])
+//   advanceTo(t) (wake-up, drain)          Step(advance_to = t)
+//   nextEventTime()                        StepResponse.next_event_time
+//   observe(name)                          StepResponse.observables (cache)
+//   extractState() / injectState(s)        GetState / SetState (MLPSRS1 text)
+//   close()                                Close
+//
+// Semantics of Step (identical to FmuQueueingResourceAdapter.stepTo/submit):
+//   1. Advance the simulator to `advance_to`. Every completion on the way
+//      (also exactly at `advance_to`) is reported with its time and the
+//      queue length DIRECTLY AFTER it. Simultaneous completions that the
+//      simulator only releases in the next step also appear only in the
+//      next Step - as before.
+//   2. Then enqueue the jobs from `submit` in order; per job the queue
+//      length directly after enqueueing.
+//   3. next_event_time and observables refer to the state AFTER 2.
+//
+// The StoEx evaluation of the demands stays with the orchestrator (seed parity):
+// the service gets the finished raw demand and computes demand / rate.
+
+syntax = "proto3";
+
+package mlps.simulator.v1;
+
+option java_multiple_files = true;
+option java_package = "de.fzi.mlps.simulator.v1";
+option java_outer_classname = "SimulatorProto";
+
+service ResourceSimulator {
+  // Self-description: name, suggested level, capabilities. Without a session.
+  rpc Describe(DescribeRequest) returns (SimulatorInfo);
+
+  // Create and initialise a new simulator instance (session).
+  rpc Open(OpenRequest) returns (OpenResponse);
+
+  // Advance and optionally enqueue jobs - one call per event.
+  rpc Step(StepRequest) returns (StepResponse);
+
+  // Read observables without changing the state (normally unnecessary:
+  // every StepResponse includes them).
+  rpc Observe(SessionRef) returns (Observables);
+
+  // State in the simulator-neutral text format (MLPSRS1, D33/D90).
+  rpc GetState(SessionRef) returns (State);
+  rpc SetState(SetStateRequest) returns (StepResponse);
+
+  // End the session, release resources.
+  rpc Close(SessionRef) returns (CloseResponse);
+}
+
+message DescribeRequest {}
+
+message SimulatorInfo {
+  string name = 1;                     // e.g. "MlpsQueueingRs"
+  string suggested_level = 2;          // e.g. "coarse"
+  string api_version = 3;              // "mlps.simulator.v1"
+  int32 mlps_profile = 4;              // MLPS profile (D35), currently 2
+  repeated string observables = 5;     // queueLength, busy, nextCompletion (+ E26: names from values)
+  repeated string state_formats = 6;   // "MLPSRS1"
+  string driver = 7;                   // "fmi3-ctypes" | "lineproto" | ...
+  map<string, string> properties = 8;  // free-form: fidelity, resolves, ...
+}
+
+message OpenRequest {
+  double start_time = 1;
+  // service time = demand / processing_rate (like the Slingshot RS).
+  double processing_rate = 2;
+  // Simulator options; drivers pass them on to the simulator as environment
+  // (e.g. MLPS_COARSE_AGGREGATE=1, MLPS_ALLOCATION=/models/...).
+  map<string, string> options = 3;
+}
+
+message OpenResponse {
+  string session_id = 1;
+  SimulatorInfo info = 2;
+  StepResponse initial = 3;            // state directly after opening
+}
+
+message SessionRef {
+  string session_id = 1;
+}
+
+message Job {
+  int64 id = 1;
+  double demand = 2;                   // raw demand in units
+}
+
+message StepRequest {
+  string session_id = 1;
+  double advance_to = 2;
+  repeated Job submit = 3;
+}
+
+message Completion {
+  int64 job_id = 1;
+  double time = 2;
+  int64 queue_length = 3;              // directly after the completion
+}
+
+message Submitted {
+  int64 job_id = 1;
+  int64 queue_length = 2;              // directly after enqueueing
+}
+
+message Observables {
+  double queue_length = 1;
+  double busy = 2;
+  double next_completion = 3;          // +Inf if empty
+  // E26: all observables by name (only in the reply of Observe;
+  // the replies of Step leave the field empty)
+  map<string, double> values = 4;
+}
+
+message StepResponse {
+  repeated Completion completions = 1;
+  repeated Submitted submitted = 2;
+  double clock = 3;                    // simulator clock after the step
+  double next_event_time = 4;          // +Inf if nothing is pending
+  Observables observables = 5;
+}
+
+message State {
+  string format = 1;                   // "MLPSRS1"
+  string text = 2;                     // complete state text
+}
+
+message SetStateRequest {
+  string session_id = 1;
+  State state = 2;
+}
+
+message CloseResponse {}

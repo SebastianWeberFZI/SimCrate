@@ -1,0 +1,42 @@
+# Checks the code: tests of the simulator host and hub, the Slingshot bundle resolver, and the
+# scripts. Images are built locally (setup.sh / setup.ps1), not here.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  simhost:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: |
+          pip install -e "simhost[dev]"
+          sh simhost/gen_proto.sh
+      - name: Source checksums (and the upstream example model)
+        run: for d in sims/*/; do [ -f "$d/SOURCE.sha256" ] && (cd "$d" && sha256sum -c --quiet SOURCE.sha256); done; python3 tools/fetch_models.py
+      - name: Tests
+        run: pytest -q simhost/tests tools/p2
+  scripts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: shellcheck -S warning setup.sh slingshot/test/determinism.sh sims/common/install-simhost.sh sims/coarse/build.sh
+      - name: PowerShell syntax
+        shell: pwsh
+        run: |
+          $errors = $null
+          [void] [System.Management.Automation.Language.Parser]::ParseFile("$PWD/setup.ps1", [ref] $null, [ref] $errors)
+          if ($errors) { $errors | ForEach-Object { Write-Error $_ }; exit 1 }
+      - name: Compose file
+        run: docker compose -f compose.yml --profile gem5 --profile tools config -q

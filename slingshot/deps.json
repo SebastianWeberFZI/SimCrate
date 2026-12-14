@@ -1,0 +1,32 @@
+{
+ "repositories": [
+  "https://download.eclipse.org/releases/2025-12/202512101000/",
+  "https://download.eclipse.org/tools/orbit/simrel/orbit-aggregation/release/4.38.0/",
+  "https://download.eclipse.org/tools/orbit/downloads/2023-03/",
+  "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+  "https://updatesite.palladio-simulator.com/palladio-addons-spd-metamodel/nightly/"
+ ],
+ "roots": [
+  "manifest:${FORK}/bundles/*/META-INF/MANIFEST.MF",
+  "manifest:compat/META-INF/MANIFEST.MF",
+  "bundle:org.palladiosimulator.pcm.resources"
+ ],
+ "provided": [
+  "manifest:${FORK}/bundles/*/META-INF/MANIFEST.MF",
+  "manifest:compat/META-INF/MANIFEST.MF"
+ ],
+ "skip": [
+  "^org\\.palladiosimulator\\.analyzer\\.slingshot\\.ui$",
+  "\\.behavior\\.spd\\.adjustment$"
+ ],
+ "exclude": [
+  "^org\\.eclipse\\.(ui|swt|jface|e4\\.ui|debug\\.ui|help|gef|draw2d|gmf|sirius|team|compare|ltk|search)",
+  "\\.ui(\\.|$)",
+  "\\.editor(\\.|$)"
+ ],
+ "platform": {
+  "osgi.os": "linux",
+  "osgi.ws": "gtk",
+  "osgi.arch": "x86_64"
+ }
+}

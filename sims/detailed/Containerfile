@@ -1,0 +1,64 @@
+# sim-detailed: SlingshotRs (real Slingshot resource simulation) behind
+# simulator API v1. The build context is the repo root:
+#   podman build -f sims/detailed/Containerfile -t localhost/mlps-sim-detailed:dev .
+#
+# The Java child SlingshotRsFmuMain comes from the Eclipse prototype (pinned
+# in SOURCE.sha256); Slingshot and PCM come from slingshot/build.sh (fork +
+# p2 lock file, E12). The sim host talks the MLPS line protocol with the
+# child (driver lineproto) - the same lines as the C shim MlpsLauncher.
+ARG BASE_REGISTRY=docker.io/library
+
+# 1) Slingshot without Eclipse and the Java child
+FROM ${BASE_REGISTRY}/eclipse-temurin:21-jdk AS slingshot
+RUN apt-get update && apt-get install -y --no-install-recommends python3 git ca-certificates unzip \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY tools/p2/ tools/p2/
+COPY slingshot/ slingshot/
+RUN sh slingshot/build.sh
+COPY sims/detailed/ sims/detailed/
+RUN cd sims/detailed && sha256sum -c SOURCE.sha256 \
+    && mkdir -p /out/classes /out/pcmmodels \
+    && javac -nowarn -d /out/classes -cp "$(tr '\n' ':' < /src/slingshot/build/classpath.txt)" \
+         src/de/fzi/mlps/wrapper/slingshotrs/*.java \
+    && unzip -q -j -o /src/slingshot/build/lib/org.palladiosimulator.pcm.resources_*.jar \
+         '*.resourcetype' '*.repository' -d /out/pcmmodels \
+    && mkdir -p /out/lib && cp /src/slingshot/build/mlps/*.jar /src/slingshot/build/lib/*.jar /out/lib/ \
+    && { printf -- '-cp\n/opt/mlps/classes'; sed 's#^.*/#:/opt/mlps/lib/#' /src/slingshot/build/classpath.txt | tr -d '\n'; echo; } > /out/java.args
+
+# 2) sim host wheel (pure Python)
+FROM ${BASE_REGISTRY}/python:3.12-slim AS simhost
+WORKDIR /src
+COPY api/ api/
+COPY simhost/ simhost/
+RUN pip install --no-cache-dir grpcio-tools==1.84.0 \
+    && sh simhost/gen_proto.sh \
+    && pip wheel --no-cache-dir --no-deps --wheel-dir /wheels ./simhost
+
+FROM ${BASE_REGISTRY}/eclipse-temurin:21-jre AS jre
+
+# 3) the Palladio example model: SimCrate's additions plus the upstream files, fetched at the commit
+#    pinned in models/upstream.env and checked against models/SOURCE.sha256
+FROM ${BASE_REGISTRY}/python:3.12-slim AS models
+WORKDIR /src
+COPY models/ models/
+COPY tools/fetch_models.py tools/
+RUN python3 tools/fetch_models.py
+
+FROM ${BASE_REGISTRY}/python:3.12-slim
+LABEL org.opencontainers.image.source="https://github.com/SebastianWeberFZI/SimCrate" \
+      org.opencontainers.image.title="simcrate-sim-detailed" \
+      org.opencontainers.image.description="SimCrate service detailed: SlingshotRs (Slingshot resource simulation) behind simulator API v1"
+COPY --from=jre /opt/java/openjdk /opt/java/openjdk
+ENV JAVA_HOME=/opt/java/openjdk PATH=/opt/java/openjdk/bin:$PATH:/opt/simhost/bin
+COPY sims/common/install-simhost.sh /tmp/install-simhost.sh
+COPY --from=simhost /wheels /tmp/wheels
+RUN sh /tmp/install-simhost.sh /tmp/wheels && rm -rf /tmp/wheels /tmp/install-simhost.sh
+COPY --from=slingshot /out/ /opt/mlps/
+COPY --from=models /src/models/ /opt/mlps/models/
+COPY sims/detailed/simhost.yaml /opt/mlps/simhost.yaml
+RUN chown -R 1000:1000 /opt/mlps
+WORKDIR /opt/mlps
+EXPOSE 50052
+USER 1000:1000
+ENTRYPOINT ["/opt/simhost/bin/mlps-simhost", "--config", "/opt/mlps/simhost.yaml"]

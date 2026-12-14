@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fmiModelDescription fmiVersion="3.0" modelName="MlpsQueueingRs"
+    instantiationToken="{4d4c5053-5152-7330-0000-000000000001}"
+    description="MLPS queueing resource simulation (processor sharing) in MLPS profile v2 (backward compatible with v1)"
+    generationTool="mlps-prototype (hand-written, zig cc)">
+  <CoSimulation modelIdentifier="MlpsQueueingRs"
+      canHandleVariableCommunicationStepSize="true"
+      canReturnEarlyAfterIntermediateUpdate="true"
+      hasEventMode="true"
+      canGetAndSetFMUState="true"
+      canSerializeFMUState="true"/>
+  <UnitDefinitions>
+    <Unit name="1"/>
+    <Unit name="1/s"/>
+    <Unit name="s"/>
+  </UnitDefinitions>
+  <ModelVariables>
+    <Float64 name="time" valueReference="0" causality="independent" variability="continuous" description="simulation time"/>
+    <Float64 name="submitId" valueReference="1" causality="input" variability="discrete" start="-1" description="job id (set before submitDemand)"/>
+    <Float64 name="submitDemand" valueReference="2" causality="input" variability="discrete" start="0" description="service demand; setting it enqueues the job (MLPS profile v0)"/>
+    <Float64 name="completedId" valueReference="3" causality="output" variability="discrete" initial="exact" start="-1" description="most recently completed job (valid after early return)"/>
+    <Float64 name="queueLength" valueReference="4" causality="output" variability="discrete" initial="exact" start="0"/>
+    <Float64 name="nextCompletion" valueReference="5" causality="output" variability="discrete" initial="calculated" description="absolute time of the next completion (INF if empty)"/>
+    <Float64 name="busy" valueReference="6" causality="output" variability="discrete" initial="exact" start="0"/>
+    <Float64 name="processingRate" valueReference="7" causality="input" variability="discrete" start="1" description="service time = submitDemand / processingRate (as in the Slingshot RS)"/>
+    <Binary name="submitJob" valueReference="8" causality="input" variability="discrete" clocks="9" description="v2: job descriptor, 16 bytes LE: double id, double rawDemand"/>
+    <Clock name="submitClock" valueReference="9" causality="input" variability="discrete" intervalVariability="triggered" description="v2: trigger the submission in fmi3UpdateDiscreteStates"/>
+    <Clock name="completedClock" valueReference="10" causality="output" variability="discrete" intervalVariability="triggered" description="v2: completion (completedId valid)"/>
+    <!-- E26: observables (read-only); kind in the MLPS annotation -->
+    <Float64 name="submitted" valueReference="11" causality="output" variability="discrete" initial="calculated" unit="1" description="jobs enqueued since the start of the instance">
+      <Annotations><Annotation type="de.fzi.mlps.observable">kind=counter</Annotation></Annotations>
+    </Float64>
+    <Float64 name="completed" valueReference="12" causality="output" variability="discrete" initial="calculated" unit="1" description="jobs completed since the start of the instance">
+      <Annotations><Annotation type="de.fzi.mlps.observable">kind=counter</Annotation></Annotations>
+    </Float64>
+    <Float64 name="busyTime" valueReference="13" causality="output" variability="discrete" initial="calculated" unit="s" description="time with at least one job">
+      <Annotations><Annotation type="de.fzi.mlps.observable">kind=counter</Annotation></Annotations>
+    </Float64>
+    <Float64 name="queueArea" valueReference="14" causality="output" variability="discrete" initial="calculated" unit="s" description="integral of the number of jobs over time">
+      <Annotations><Annotation type="de.fzi.mlps.observable">kind=counter</Annotation></Annotations>
+    </Float64>
+    <Float64 name="elapsed" valueReference="15" causality="output" variability="discrete" initial="calculated" unit="s" description="time since the start of observation">
+      <Annotations><Annotation type="de.fzi.mlps.observable">kind=gauge</Annotation></Annotations>
+    </Float64>
+    <Float64 name="utilizationMean" valueReference="16" causality="output" variability="discrete" initial="calculated" unit="1" description="utilization since the start of observation (busyTime/elapsed)">
+      <Annotations><Annotation type="de.fzi.mlps.observable">kind=gauge</Annotation></Annotations>
+    </Float64>
+    <Float64 name="queueLengthMean" valueReference="17" causality="output" variability="discrete" initial="calculated" unit="1" description="mean number of jobs since the start of observation">
+      <Annotations><Annotation type="de.fzi.mlps.observable">kind=gauge</Annotation></Annotations>
+    </Float64>
+    <Float64 name="throughputMean" valueReference="18" causality="output" variability="discrete" initial="calculated" unit="1/s" description="completions per second since the start of observation">
+      <Annotations><Annotation type="de.fzi.mlps.observable">kind=gauge</Annotation></Annotations>
+    </Float64>
+    <Float64 name="remainingWork" valueReference="19" causality="output" variability="discrete" initial="calculated" unit="s" description="sum of the remaining service times">
+      <Annotations><Annotation type="de.fzi.mlps.observable">kind=gauge</Annotation></Annotations>
+    </Float64>
+    <Float64 name="serviceTimeLast" valueReference="20" causality="output" variability="discrete" initial="calculated" unit="s" description="service time of the most recently enqueued job">
+      <Annotations><Annotation type="de.fzi.mlps.observable">kind=last</Annotation></Annotations>
+    </Float64>
+    <Float64 name="serviceTimeMean" valueReference="21" causality="output" variability="discrete" initial="calculated" unit="s" description="mean service time of the enqueued jobs">
+      <Annotations><Annotation type="de.fzi.mlps.observable">kind=gauge</Annotation></Annotations>
+    </Float64>
+    <Float64 name="serviceTimeMax" valueReference="22" causality="output" variability="discrete" initial="calculated" unit="s" description="largest service time">
+      <Annotations><Annotation type="de.fzi.mlps.observable">kind=gauge</Annotation></Annotations>
+    </Float64>
+    <Float64 name="demandLast" valueReference="23" causality="output" variability="discrete" initial="calculated" unit="1" description="raw demand of the most recently enqueued job">
+      <Annotations><Annotation type="de.fzi.mlps.observable">kind=last</Annotation></Annotations>
+    </Float64>
+    <Float64 name="demandTotal" valueReference="24" causality="output" variability="discrete" initial="calculated" unit="1" description="sum of the raw demands">
+      <Annotations><Annotation type="de.fzi.mlps.observable">kind=counter</Annotation></Annotations>
+    </Float64>
+    <Float64 name="responseTimeLast" valueReference="25" causality="output" variability="discrete" initial="calculated" unit="s" description="residence time of the most recently completed job (excluding jobs taken over)">
+      <Annotations><Annotation type="de.fzi.mlps.observable">kind=last</Annotation></Annotations>
+    </Float64>
+    <Float64 name="responseTimeMean" valueReference="26" causality="output" variability="discrete" initial="calculated" unit="s" description="mean residence time of the instance's own jobs">
+      <Annotations><Annotation type="de.fzi.mlps.observable">kind=gauge</Annotation></Annotations>
+    </Float64>
+    <Float64 name="responseTimeMax" valueReference="27" causality="output" variability="discrete" initial="calculated" unit="s" description="largest residence time of the instance's own jobs">
+      <Annotations><Annotation type="de.fzi.mlps.observable">kind=gauge</Annotation></Annotations>
+    </Float64>
+    <Float64 name="ewmaDemand" valueReference="28" causality="output" variability="discrete" initial="calculated" unit="1" description="EWMA mean of the demands (C7; NaN without aggregation)">
+      <Annotations><Annotation type="de.fzi.mlps.observable">kind=gauge</Annotation></Annotations>
+    </Float64>
+    <Float64 name="processingRate" valueReference="29" causality="output" variability="discrete" initial="calculated" unit="1/s" description="effective service rate">
+      <Annotations><Annotation type="de.fzi.mlps.observable">kind=gauge</Annotation></Annotations>
+    </Float64>
+  </ModelVariables>
+  <ModelStructure>
+    <Output valueReference="3"/>
+    <Output valueReference="4"/>
+    <Output valueReference="5"/>
+    <Output valueReference="6"/>
+    <Output valueReference="10"/>
+    <Output valueReference="11"/>
+    <Output valueReference="12"/>
+    <Output valueReference="13"/>
+    <Output valueReference="14"/>
+    <Output valueReference="15"/>
+    <Output valueReference="16"/>
+    <Output valueReference="17"/>
+    <Output valueReference="18"/>
+    <Output valueReference="19"/>
+    <Output valueReference="20"/>
+    <Output valueReference="21"/>
+    <Output valueReference="22"/>
+    <Output valueReference="23"/>
+    <Output valueReference="24"/>
+    <Output valueReference="25"/>
+    <Output valueReference="26"/>
+    <Output valueReference="27"/>
+    <Output valueReference="28"/>
+    <Output valueReference="29"/>
+  </ModelStructure>
+</fmiModelDescription>

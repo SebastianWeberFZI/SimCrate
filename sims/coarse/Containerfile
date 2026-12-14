@@ -1,0 +1,32 @@
+# sim-coarse - the build context is the repo root:
+#   podman build -f sims/coarse/Containerfile -t localhost/mlps-sim-coarse:dev .
+#
+# Built locally (deploy/build.ps1 or build.sh), not in CI (E8).
+# BASE_REGISTRY: origin of the base images (mirror: deploy/push-images.ps1 -Base).
+ARG BASE_REGISTRY=docker.io/library
+
+FROM ${BASE_REGISTRY}/python:3.12-slim AS build
+RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY api/ api/
+COPY simhost/ simhost/
+COPY sims/coarse/ sims/coarse/
+RUN sh sims/coarse/build.sh \
+    && pip install --no-cache-dir grpcio-tools==1.84.0 \
+    && sh simhost/gen_proto.sh \
+    && pip wheel --no-cache-dir --wheel-dir /wheels ./simhost
+
+FROM ${BASE_REGISTRY}/python:3.12-slim
+LABEL org.opencontainers.image.source="https://github.com/SebastianWeberFZI/SimCrate" \
+      org.opencontainers.image.title="simcrate-sim-coarse" \
+      org.opencontainers.image.description="SimCrate service coarse: MlpsQueueingRs behind simulator API v1 (gRPC)"
+COPY --from=build /wheels /wheels
+RUN pip install --no-cache-dir /wheels/*.whl && rm -rf /wheels
+COPY --from=build /src/sims/coarse/build/MlpsQueueingRs.so /opt/mlps/MlpsQueueingRs.so
+COPY sims/coarse/simhost.yaml /opt/mlps/simhost.yaml
+# E26: the sim host reads the observables (vr 11-29) from the model description
+COPY sims/coarse/modelDescription.xml /opt/mlps/modelDescription.xml
+EXPOSE 50051
+USER 1000:1000
+ENTRYPOINT ["mlps-simhost", "--config", "/opt/mlps/simhost.yaml"]

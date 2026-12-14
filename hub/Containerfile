@@ -1,0 +1,31 @@
+# SimCrate hub - the build context is the repository root:
+#   docker build -f hub/Containerfile -t localhost/simcrate-hub:dev .
+#
+# Leases the slots of the simulator services to clients (REST on port 8090), probes the
+# services, and admits clients by memory and cores. The same image runs the composite
+# service (renode_dramsys) and the example and benchmark clients (/opt/simcrate/examples).
+# Code: simhost/src/mlps_simhost/hub.py (same package as the simulator host).
+ARG BASE_REGISTRY=docker.io/library
+
+FROM ${BASE_REGISTRY}/python:3.12-slim AS build
+WORKDIR /src
+COPY api/ api/
+COPY simhost/ simhost/
+RUN pip install --no-cache-dir grpcio-tools==1.84.0 \
+    && sh simhost/gen_proto.sh \
+    && pip wheel --no-cache-dir --wheel-dir /wheels ./simhost
+
+FROM ${BASE_REGISTRY}/python:3.12-slim
+LABEL org.opencontainers.image.source="https://github.com/SebastianWeberFZI/SimCrate" \
+      org.opencontainers.image.title="simcrate-hub" \
+      org.opencontainers.image.description="SimCrate hub: slots of the simulator services, leases, admission, overview"
+COPY --from=build /wheels /wheels
+# the composite behind one interface runs as a simulator host in this image (service sim-renode-dramsys)
+COPY sims/composite/ /opt/mlps/composite/
+COPY simhost/examples/fmi_client.py simhost/examples/client_bench.py /opt/simcrate/examples/
+RUN pip install --no-cache-dir /wheels/*.whl && rm -rf /wheels \
+    && mkdir -p /data /out && chown 1000:1000 /data /out
+VOLUME /data
+EXPOSE 8090
+USER 1000:1000
+ENTRYPOINT ["mlps-hub", "--data", "/data", "--bind", "0.0.0.0", "--port", "8090"]

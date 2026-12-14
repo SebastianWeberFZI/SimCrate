@@ -1,0 +1,23 @@
+# setup.sh / setup.ps1
+setup.log
+setup-report.txt
+results/
+.env
+# generated gRPC stubs and Python build output
+simhost/src/mlps/
+*.egg-info/
+__pycache__/
+.venv/
+.pytest_cache/
+# local builds
+sims/coarse/build/
+slingshot/build/
+slingshot/mirror/*.zip
+slingshot/mirror/*.part
+slingshot/mirror/slingshot-lib-*/
+# upstream files of the Palladio example model, fetched by tools/fetch_models.py
+models/Minimum_Project/My.resourceenvironment
+models/Minimum_Project/default.allocation
+models/Minimum_Project/default.repository
+models/Minimum_Project/default.system
+models/Minimum_Project/default.usagemodel

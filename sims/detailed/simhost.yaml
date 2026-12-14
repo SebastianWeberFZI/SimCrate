@@ -1,0 +1,20 @@
+# sim-detailed: SlingshotRs - real Slingshot resource simulation (processor sharing)
+# Command line as in resources/launch.cmd of SlingshotRs.fmu in the Eclipse prototype;
+# class path from java.args (Slingshot fork + p2 bundles, E12).
+name: SlingshotRs
+suggested_level: detailed
+port: 50052
+profile: 2
+driver: lineproto
+lineproto:
+  command: [java, -Dmlps.pcmmodels.dir=/opt/mlps/pcmmodels, "@/opt/mlps/java.args",
+            de.fzi.mlps.wrapper.slingshotrs.SlingshotRsFmuMain]
+  cwd: /opt/mlps
+  startup_timeout_s: 120
+# default for sessions without an option (probe); runs set MLPS_ALLOCATION themselves
+environment:
+  MLPS_ALLOCATION: /opt/mlps/models/Minimum_Project/default.allocation
+properties:
+  fidelity: detailed
+  resolves: throughput,contention
+slots: 2

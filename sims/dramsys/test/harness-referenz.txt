@@ -1,0 +1,9 @@
+# E22/E23: Antworten des DRAMSys-Harness (configs/ddr3-example.json) auf feste
+# Kommandos, "<Kommando> -> <Antwort>", mit DRAMSys 5.6.0 (sims/dramsys/base).
+# Gleich fuer den master vom 31.07. und 04.09.2026; der master ab Oktober stuerzt ab.
+# deploy/build.sh und build.ps1 vergleichen damit ("Gleichheit dramsys").
+PING -> PONG
+SIM 1000 64 -> TIME 16045000
+SIM 3 64 -> TIME 57500
+SIM 1000 64 -> TIME 15842500
+SIM 5000 128 -> TIME 76196250

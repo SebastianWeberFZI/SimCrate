@@ -1,0 +1,262 @@
+// MLPS FMI 3 API v1 - FMI 3.0 co-simulation as a network service (E17).
+//
+// The interface stays as close as possible to the FMU: every call
+// corresponds to exactly one method of Fmi3CoSimInstance (bundle
+// de.fzi.mlps.fmi.master of the Eclipse prototype) and thus to one
+// fmi3 function or its fixed sequence:
+//
+//   Fmi3CoSimInstance (Eclipse)           RPC / Call                 fmi3 function(s)
+//   -------------------------------       -----------------------    ---------------------------------
+//   new Fmi3CoSimInstance(...)            InstantiateCoSimulation    fmi3InstantiateCoSimulation
+//   enterInitializationMode(t)            EnterInitializationMode    fmi3EnterInitializationMode
+//   exitInitializationMode()              ExitInitializationMode     fmi3ExitInitializationMode
+//   enterEventMode()                      EnterEventMode             fmi3EnterEventMode
+//   enterStepMode()                       EnterStepMode              fmi3EnterStepMode
+//   updateDiscreteStates()                UpdateDiscreteStates       fmi3UpdateDiscreteStates
+//   doStep(t, h)                          DoStep                     fmi3DoStep
+//   getFloat64(vrs) / setFloat64(vrs, v)  GetFloat64 / SetFloat64    fmi3GetFloat64 / fmi3SetFloat64
+//   setBinary(vr, b)                      SetBinary                  fmi3SetBinary
+//   setClock(vr, a) / getClock(vr)        SetClock / GetClock        fmi3SetClock / fmi3GetClock
+//   extractSerializedState()              GetSerializedFMUState      GetFMUState, SerializedFMUStateSize,
+//                                                                    SerializeFMUState, FreeFMUState
+//   injectSerializedState(b)              SetSerializedFMUState      DeserializeFMUState, SetFMUState,
+//                                                                    FreeFMUState
+//   close()                               Terminate + FreeInstance   fmi3Terminate, fmi3FreeInstance
+//
+// Every reply carries the fmi3Status (0 OK, 1 Warning, 2 Discard, 3 Error,
+// 4 Fatal); the client checks it like Fmi3CoSimInstance.check.
+//
+// Two equivalent ways: one unary call per function (readable, for tools
+// and tests) or one stream per instance (Session) on which the same calls run
+// in order. The stream lets the client send calls without a return value
+// without waiting for the reply; the sequence on the simulator stays the
+// same, only the waiting times disappear. The engine uses the stream.
+//
+// MLPS extension (E26): GetObservables returns all observables of an
+// instance by name - beyond the fixed outputs of the MLPS profile
+// (queueLength, busy, nextCompletion). The values are free of side effects and
+// refer to the current clock of the instance; the specifications
+// (unit, kind, description) are included on request. An FMU without this
+// extension returns an empty table. A service with the extension sets
+// properties["mlps.observables"] = "1" in GetModelDescription; clients call
+// GetObservables only then (a service before E26 would otherwise end the stream).
+
+syntax = "proto3";
+
+package mlps.fmi3.v1;
+
+option java_multiple_files = true;
+option java_package = "de.fzi.mlps.fmi3.v1";
+option java_outer_classname = "Fmi3Proto";
+
+service Fmi3CoSimulation {
+  // What the FMU says about itself (counterpart of FmuArchive: modelDescription.xml + MLPS manifest).
+  rpc GetModelDescription(ModelDescriptionRequest) returns (ModelDescription);
+
+  rpc InstantiateCoSimulation(InstantiateRequest) returns (Instance);
+  rpc EnterInitializationMode(EnterInitializationModeRequest) returns (Status);
+  rpc ExitInitializationMode(InstanceRef) returns (Status);
+  rpc EnterEventMode(InstanceRef) returns (Status);
+  rpc EnterStepMode(InstanceRef) returns (Status);
+  rpc UpdateDiscreteStates(InstanceRef) returns (UpdateDiscreteStatesResult);
+  rpc DoStep(DoStepRequest) returns (DoStepResult);
+  rpc GetFloat64(GetRequest) returns (Float64Values);
+  rpc SetFloat64(SetFloat64Request) returns (Status);
+  rpc SetBinary(SetBinaryRequest) returns (Status);
+  rpc SetClock(SetClockRequest) returns (Status);
+  rpc GetClock(GetRequest) returns (ClockValues);
+  rpc GetSerializedFMUState(InstanceRef) returns (SerializedFMUState);
+  rpc SetSerializedFMUState(SetSerializedFMUStateRequest) returns (Status);
+  rpc Terminate(InstanceRef) returns (Status);
+  rpc FreeInstance(InstanceRef) returns (Status);
+
+  // MLPS extension (E26): observables by name.
+  rpc GetObservables(GetObservablesRequest) returns (ObservableValues);
+
+  // The same calls on a stream: exactly one Result per Call, in order.
+  // The first Call must be instantiate; the end of the stream frees the instance.
+  rpc Session(stream Call) returns (stream Result);
+}
+
+message ModelDescriptionRequest {}
+
+message ModelDescription {
+  string model_identifier = 1;       // e.g. "MlpsQueueingRs"
+  string instantiation_token = 2;
+  int32 mlps_profile = 3;            // MLPS profile (D35) from the manifest, currently 2
+  string suggested_level = 4;        // e.g. "coarse"
+  string driver = 5;                 // "fmi3-ctypes" | "lineproto" | ...
+  map<string, string> properties = 6;
+  // E26: known observables (without an instance: from the configuration or
+  // the first instance of the service; empty while none is known)
+  repeated ObservableSpec observables = 7;
+}
+
+// E26: description of an observable.
+message ObservableSpec {
+  string name = 1;                   // local name, e.g. "busyTime", "batch.latencyMean"
+  string unit = 2;                   // e.g. "s", "1", "B/s", "J"
+  string kind = 3;                   // "gauge" (instantaneous value), "counter" (monotonic since instance start),
+                                     // "last" (value of the most recently served job/batch)
+  string description = 4;
+}
+
+message GetObservablesRequest {
+  string instance_id = 1;
+  bool with_specs = 2;               // include the specifications
+}
+
+message ObservableValues {
+  int32 status = 1;
+  string message = 2;
+  map<string, double> values = 3;    // NaN = not available in this mode
+  repeated ObservableSpec specs = 4; // only with with_specs
+}
+
+message InstantiateRequest {
+  string instance_name = 1;
+  bool visible = 2;
+  bool logging_on = 3;
+  bool event_mode_used = 4;
+  bool early_return_allowed = 5;
+  // Environment of the instance (the MLPS FMUs read options via getenv, e.g.
+  // MLPS_COARSE_AGGREGATE). In the Eclipse prototype they inherited the
+  // environment of the Eclipse process.
+  map<string, string> environment = 6;
+}
+
+message Instance {
+  string instance_id = 1;
+  int32 status = 2;
+  string message = 3;
+}
+
+message InstanceRef {
+  string instance_id = 1;
+}
+
+message Status {
+  int32 status = 1;                  // fmi3Status
+  string message = 2;                // message if status >= 2
+}
+
+message EnterInitializationModeRequest {
+  string instance_id = 1;
+  bool tolerance_defined = 2;
+  double tolerance = 3;
+  double start_time = 4;
+  bool stop_time_defined = 5;
+  double stop_time = 6;
+}
+
+message DoStepRequest {
+  string instance_id = 1;
+  double current_communication_point = 2;
+  double communication_step_size = 3;
+  bool no_set_fmu_state_prior_to_current_point = 4;
+}
+
+message DoStepResult {
+  int32 status = 1;
+  string message = 2;
+  bool event_handling_needed = 3;
+  bool terminate_simulation = 4;
+  bool early_return = 5;
+  double last_successful_time = 6;
+}
+
+message UpdateDiscreteStatesResult {
+  int32 status = 1;
+  string message = 2;
+  bool discrete_states_need_update = 3;
+  bool terminate_simulation = 4;
+  bool nominals_of_continuous_states_changed = 5;
+  bool values_of_continuous_states_changed = 6;
+  bool next_event_time_defined = 7;
+  double next_event_time = 8;
+}
+
+message GetRequest {
+  string instance_id = 1;
+  repeated uint32 value_references = 2;
+}
+
+message Float64Values {
+  int32 status = 1;
+  string message = 2;
+  repeated double values = 3;
+}
+
+message ClockValues {
+  int32 status = 1;
+  string message = 2;
+  repeated bool values = 3;
+}
+
+message SetFloat64Request {
+  string instance_id = 1;
+  repeated uint32 value_references = 2;
+  repeated double values = 3;
+}
+
+message SetBinaryRequest {
+  string instance_id = 1;
+  repeated uint32 value_references = 2;
+  repeated bytes values = 3;
+}
+
+message SetClockRequest {
+  string instance_id = 1;
+  repeated uint32 value_references = 2;
+  repeated bool values = 3;
+}
+
+message SerializedFMUState {
+  int32 status = 1;
+  string message = 2;
+  bytes state = 3;
+}
+
+message SetSerializedFMUStateRequest {
+  string instance_id = 1;
+  bytes state = 2;
+}
+
+// One call on the stream; instance_id in the individual messages stays empty.
+message Call {
+  oneof call {
+    InstantiateRequest instantiate = 1;
+    EnterInitializationModeRequest enter_initialization_mode = 2;
+    InstanceRef exit_initialization_mode = 3;
+    InstanceRef enter_event_mode = 4;
+    InstanceRef enter_step_mode = 5;
+    InstanceRef update_discrete_states = 6;
+    DoStepRequest do_step = 7;
+    GetRequest get_float64 = 8;
+    SetFloat64Request set_float64 = 9;
+    SetBinaryRequest set_binary = 10;
+    SetClockRequest set_clock = 11;
+    GetRequest get_clock = 12;
+    InstanceRef get_serialized_fmu_state = 13;
+    SetSerializedFMUStateRequest set_serialized_fmu_state = 14;
+    InstanceRef terminate = 15;
+    InstanceRef free_instance = 16;
+    GetObservablesRequest get_observables = 17;   // E26
+  }
+}
+
+message Result {
+  oneof result {
+    Instance instance = 1;
+    Status status = 2;
+    UpdateDiscreteStatesResult update_discrete_states = 3;
+    DoStepResult do_step = 4;
+    Float64Values float64 = 5;
+    ClockValues clock = 6;
+    SerializedFMUState serialized_fmu_state = 7;
+    ObservableValues observables = 8;            // E26
+  }
+  // E42: seconds the service spent in the FMU for this call (driver only, without transport);
+  // the engine sums them up to separate the cost of the remote call from the simulation
+  double service_seconds = 9;
+}

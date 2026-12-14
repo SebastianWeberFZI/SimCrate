@@ -1,0 +1,23 @@
+# sim-renode-dramsys: composite behind one interface (X21, E51). One level, one endpoint for
+# the orchestrator and the engine; behind it renode serves the jobs (primary) and dramsys
+# receives the same jobs (observer, energy via DRAMPower with the run options of the delta
+# drampower, E50). The parts run in sim-renode and sim-dramsys with slots leased from the hub.
+# Runs in the hub image (mlps-simhost is installed there): compose service sim-renode-dramsys.
+name: RenodeDramsysComposite
+suggested_level: renode_dramsys
+port: 50057
+profile: 2
+driver: composite
+composite:
+  hub: http://127.0.0.1:8090/api/v1/
+  wait_s: 600                  # below the engine's FMI timeout (900 s)
+  primary: {level: renode}
+  observers:
+    - {level: dramsys, prefix: dramsys}
+environment: {}
+properties:
+  fidelity: renode_dramsys
+  resolves: throughput,contention,microarchitecture
+  # E39: the longest descriptor of the parts (dramsys takes the memory demand); renode gets id, rawDemand
+  mlps.format.submitJob: float64le:id,rawDemand,memBytes
+slots: 1

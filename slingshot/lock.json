@@ -1,0 +1,1052 @@
+{
+ "bundles": [
+  {
+   "id": "ca.umontreal.iro.simul.ssj",
+   "version": "3.3.1",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/ca.umontreal.iro.simul.ssj_3.3.1.jar",
+   "sha256": "ba0c5fdeef5fc4afd903bfb8f24ec50b9352dc23267fcb8b7455489f40d1aee3"
+  },
+  {
+   "id": "com.google.guava",
+   "version": "33.5.0.jre",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/com.google.guava_33.5.0.jre.jar",
+   "sha256": "1e301f0c52ac248b0b14fdc3d12283c77252d4d6f48521d572e7d8c4c2cc4ac7"
+  },
+  {
+   "id": "com.google.guava.failureaccess",
+   "version": "1.0.3",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/com.google.guava.failureaccess_1.0.3.jar",
+   "sha256": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb"
+  },
+  {
+   "id": "com.google.inject",
+   "version": "7.0.0",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/com.google.inject_7.0.0.jar",
+   "sha256": "de5b0e359bd7b03ca42806b368846efd95484380fe05ae2a4ea71bc338c59c00"
+  },
+  {
+   "id": "de.uka.ipd.sdq.errorhandling",
+   "version": "6.0.0.202610010004",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.errorhandling_6.0.0.202610010004.jar",
+   "sha256": "3c21c2ead328829fc9bdb139ea3bee6fae4fac7682ed3f748ca8399552d80b9d"
+  },
+  {
+   "id": "de.uka.ipd.sdq.errorhandling.core",
+   "version": "6.0.0.202610010004",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.errorhandling.core_6.0.0.202610010004.jar",
+   "sha256": "67b324d01f9011b91998fc0b7be7e48d36a1157743720adca6e4355c8764af51"
+  },
+  {
+   "id": "de.uka.ipd.sdq.featureconfig",
+   "version": "6.0.0.202610010008",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.featureconfig_6.0.0.202610010008.jar",
+   "sha256": "27e7931bd288eda3d52daf11feb77432cf20db7734b3be626bc59caecfc7ff0a"
+  },
+  {
+   "id": "de.uka.ipd.sdq.featuremodel",
+   "version": "6.0.0.202610010008",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.featuremodel_6.0.0.202610010008.jar",
+   "sha256": "c57eb9773c66eeb52f2d823c1a94fee389a79b04dc612fe9c75861b0fa2fd955"
+  },
+  {
+   "id": "de.uka.ipd.sdq.identifier",
+   "version": "6.0.0.202610010004",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.identifier_6.0.0.202610010004.jar",
+   "sha256": "34816dbe4999b191fc124ea275c1d3c7d717a4c826692369a3ba4eb0d22a3d53"
+  },
+  {
+   "id": "de.uka.ipd.sdq.pcm.stochasticexpressions",
+   "version": "6.0.0.202610010018",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.pcm.stochasticexpressions_6.0.0.202610010018.jar",
+   "sha256": "b89905b6b248fbb9a6ea12ae4c3338538c70844c2cd391047bee78db9385bca1"
+  },
+  {
+   "id": "de.uka.ipd.sdq.probfunction",
+   "version": "6.0.0.202610010004",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.probfunction_6.0.0.202610010004.jar",
+   "sha256": "194452a19e2caad316850b6c3c563a4f7efc58d10b39aded8de9284fb79aafc7"
+  },
+  {
+   "id": "de.uka.ipd.sdq.probfunction.math",
+   "version": "6.0.0.202610010004",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.probfunction.math_6.0.0.202610010004.jar",
+   "sha256": "1ac36031a366868a30cb9d6e4251012703bbfa28100ba2013b727aea1dbd633e"
+  },
+  {
+   "id": "de.uka.ipd.sdq.scheduler",
+   "version": "6.0.0.202610010024",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.scheduler_6.0.0.202610010024.jar",
+   "sha256": "058d2bf5d848a94d71b07bec01c801dcae1100e0abb401aa473e615ad3ad1642"
+  },
+  {
+   "id": "de.uka.ipd.sdq.simucomframework",
+   "version": "6.0.0.202610020022",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.simucomframework_6.0.0.202610020022.jar",
+   "sha256": "67b663f46459344d5d515403faf37fd914fa0387f8c35723f203c856fed639c7"
+  },
+  {
+   "id": "de.uka.ipd.sdq.simucomframework.core",
+   "version": "6.0.0.202610020022",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.simucomframework.core_6.0.0.202610020022.jar",
+   "sha256": "7a4afaf685125e89e93a99635ec24709ea4a361ba91054bc214d61240c13974e"
+  },
+  {
+   "id": "de.uka.ipd.sdq.simucomframework.simucomstatus",
+   "version": "6.0.0.202610020022",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.simucomframework.simucomstatus_6.0.0.202610020022.jar",
+   "sha256": "d88101740185c0b34dfc816cfdb8b234276c6d45e221cadfb8ef8d173cf68f30"
+  },
+  {
+   "id": "de.uka.ipd.sdq.simucomframework.variables",
+   "version": "6.0.0.202610020022",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.simucomframework.variables_6.0.0.202610020022.jar",
+   "sha256": "df451e3f7dcb73613fe132ea4665fb2fd62f10652d467449035cf6b479e1fca3"
+  },
+  {
+   "id": "de.uka.ipd.sdq.simulation.abstractsimengine",
+   "version": "6.0.0.202610010008",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.simulation.abstractsimengine_6.0.0.202610010008.jar",
+   "sha256": "60b874fbba0ca3cc2b86e5d0bef9ffd7bbb2ff96a7ee55dc6a55ab31a2ed0842"
+  },
+  {
+   "id": "de.uka.ipd.sdq.simulation.core",
+   "version": "6.0.0.202610020022",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.simulation.core_6.0.0.202610020022.jar",
+   "sha256": "e588e25a9d9a8f42ddd6e7d2f94b5d65b331719f1a8502c4eeac7fdbe887972f"
+  },
+  {
+   "id": "de.uka.ipd.sdq.statistics",
+   "version": "6.0.0.202610010004",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.statistics_6.0.0.202610010004.jar",
+   "sha256": "96a8165340e439247a90e424f3d3078beb3fd23039a358a8e85f08598aa9b95b"
+  },
+  {
+   "id": "de.uka.ipd.sdq.stoex",
+   "version": "6.0.0.202610010004",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.stoex_6.0.0.202610010004.jar",
+   "sha256": "c608386354b712a666ebc0fb5fd1fe64de60ab0267f83874c5f4e4f754f1c565"
+  },
+  {
+   "id": "de.uka.ipd.sdq.stoex.analyser",
+   "version": "6.0.0.202610010004",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.stoex.analyser_6.0.0.202610010004.jar",
+   "sha256": "d1c2f33a0ef645ce849527896d98bcad9bc09286fcc75ea46dcecdbcc7e6c5f2"
+  },
+  {
+   "id": "de.uka.ipd.sdq.units",
+   "version": "6.0.0.202610010004",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.units_6.0.0.202610010004.jar",
+   "sha256": "ed7350959ea2fc024502dec260d878e3dfaedd90a8ac3434cbfef4a384d4a6b5"
+  },
+  {
+   "id": "de.uka.ipd.sdq.workflow",
+   "version": "6.0.0.202610010007",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.workflow_6.0.0.202610010007.jar",
+   "sha256": "7d8370989323b1e9c8a0de77ee5c9bf0956cb339775a7a87c66af2a1f59734d2"
+  },
+  {
+   "id": "de.uka.ipd.sdq.workflow.launchconfig",
+   "version": "6.0.0.202610010007",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.workflow.launchconfig_6.0.0.202610010007.jar",
+   "sha256": "04fc1ad9ad908b750d28090bdd2c0653bf8ec00bfddabd713e32d192699a22e3"
+  },
+  {
+   "id": "de.uka.ipd.sdq.workflow.launchconfig.core",
+   "version": "6.0.0.202610010007",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.workflow.launchconfig.core_6.0.0.202610010007.jar",
+   "sha256": "73147bb6e309d0d894fd4dbb404b7930a41cfd1790339f9f1de8fdf4b57bd175"
+  },
+  {
+   "id": "de.uka.ipd.sdq.workflow.logging.console",
+   "version": "6.0.0.202610010007",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.workflow.logging.console_6.0.0.202610010007.jar",
+   "sha256": "454163d9de7f0fad0f0a3e81c40c32b8105ef72b1508c6a86a117603e07b8566"
+  },
+  {
+   "id": "de.uka.ipd.sdq.workflow.mdsd",
+   "version": "6.0.0.202610010007",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.workflow.mdsd_6.0.0.202610010007.jar",
+   "sha256": "9f640800a881bbf5cd68b8ef5539d78b40ff3fa9cb750e0b2f5394c07f8a37f4"
+  },
+  {
+   "id": "de.uka.ipd.sdq.workflow.mdsd.blackboard",
+   "version": "6.0.0.202610010007",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.workflow.mdsd.blackboard_6.0.0.202610010007.jar",
+   "sha256": "7449baf02af703573a0904409b000e0de24feaa4377121a3d9776f8a3523dd4b"
+  },
+  {
+   "id": "de.uka.ipd.sdq.workflow.mdsd.core",
+   "version": "6.0.0.202610010007",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.workflow.mdsd.core_6.0.0.202610010007.jar",
+   "sha256": "a6c41e3c6c812d6e9bc10d64842e7c6e6bfd3621e8f74506b8f664e40d63b0c1"
+  },
+  {
+   "id": "de.uka.ipd.sdq.workflow.workbench",
+   "version": "6.0.0.202610010007",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/de.uka.ipd.sdq.workflow.workbench_6.0.0.202610010007.jar",
+   "sha256": "ed701672885a7aa6fed5f85afb8398c41fb27c04c58c0b2e98de71a792bf2c0c"
+  },
+  {
+   "id": "io.github.classgraph.classgraph",
+   "version": "4.8.184",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/io.github.classgraph.classgraph_4.8.184.jar",
+   "sha256": "6e564e29cec95a392268a609f09071d56199383d906ac70e91753a7998d1a3e8"
+  },
+  {
+   "id": "jakarta.annotation-api",
+   "version": "2.1.1",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/jakarta.annotation-api_2.1.1.jar",
+   "sha256": "5f65fdaf424eee2b55e1d882ba9bb376be93fb09b37b808be6e22e8851c909fe"
+  },
+  {
+   "id": "jakarta.inject.jakarta.inject-api",
+   "version": "2.0.1",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/jakarta.inject.jakarta.inject-api_2.0.1.jar",
+   "sha256": "f7dc98062fccf14126abb751b64fab12c312566e8cbdc8483598bffcea93af7c"
+  },
+  {
+   "id": "lpg.runtime.java",
+   "version": "2.0.17.v201004271640",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/lpg.runtime.java_2.0.17.v201004271640.jar",
+   "sha256": "dcd9b106d7e79e27d338781def260f99cf94839d9b2995356fb6e3b96e5cea65"
+  },
+  {
+   "id": "org.antlr.runtime",
+   "version": "3.2.0.v20230929-1400",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.antlr.runtime_3.2.0.v20230929-1400.jar",
+   "sha256": "f923dfc650a0a7b37d310318d17782e04e130eacddd57a7970d0d9bf1fb6c134"
+  },
+  {
+   "id": "org.aopalliance",
+   "version": "1.0.0.v20230720-0728",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.aopalliance_1.0.0.v20230720-0728.jar",
+   "sha256": "a913679a3b5d90ea059c91c3b938ce150e7981259d96d6982cffe54b4d46c224"
+  },
+  {
+   "id": "org.apache.ant",
+   "version": "1.10.15.v20240901-1000",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.apache.ant_1.10.15.v20240901-1000.jar",
+   "sha256": "d8112124b3818cedecdaa138f4145923a961462b734dc3dd341b3598204ccb95"
+  },
+  {
+   "id": "org.apache.commons.cli",
+   "version": "1.11.0",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.apache.commons.cli_1.11.0.jar",
+   "sha256": "8f7f8605d68e15bf32db61ec94eac6fdafc51b1bdbe1e0e0802b57d23f387792"
+  },
+  {
+   "id": "org.apache.commons.codec",
+   "version": "1.14.0.v20221112-0806",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.apache.commons.codec_1.14.0.v20221112-0806.jar",
+   "sha256": "27b8620d6df5a2a14523038e1b36d6f5ad3e70d8e9a6a362b11b965c630332d9"
+  },
+  {
+   "id": "org.apache.commons.collections15",
+   "version": "1.0.0",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/org.apache.commons.collections15_1.0.0.jar",
+   "sha256": "cc37573078857d032b08fc9e26204be7f769e73c5a85defbd8c470013cf32e50"
+  },
+  {
+   "id": "org.apache.commons.logging",
+   "version": "1.2.0.v20180409-1502",
+   "repository": "https://download.eclipse.org/tools/orbit/downloads/2023-03/../drops/R20230302014618/repository/",
+   "url": "https://download.eclipse.org/tools/orbit/downloads/2023-03/../drops/R20230302014618/repository/plugins/org.apache.commons.logging_1.2.0.v20180409-1502.jar",
+   "sha256": "62efdae1766f89278400ac26132af0f750cc8200c220ed602d527c564677faa2"
+  },
+  {
+   "id": "org.apache.commons.math3",
+   "version": "3.6.1.v20221112-0806",
+   "repository": "https://download.eclipse.org/tools/orbit/downloads/2023-03/../drops/R20230302014618/repository/",
+   "url": "https://download.eclipse.org/tools/orbit/downloads/2023-03/../drops/R20230302014618/repository/plugins/org.apache.commons.math3_3.6.1.v20221112-0806.jar",
+   "sha256": "5ed0648eebbad468cab73b5f853234e567bc59c7be92abe6861274e76ee718b8"
+  },
+  {
+   "id": "org.apache.log4j",
+   "version": "1.2.26",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.apache.log4j_1.2.26.jar",
+   "sha256": "a7e86ae144541d04d24d1b7123d7425415477d50f387bb868e5c955aeaedd96f"
+  },
+  {
+   "id": "org.eclipse.core.commands",
+   "version": "3.12.500.v20251103-0733",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.core.commands_3.12.500.v20251103-0733.jar",
+   "sha256": "44713362e55ed28e6db5d2c31bf67524fef087645a44dc3239dac60ece017cb9"
+  },
+  {
+   "id": "org.eclipse.core.contenttype",
+   "version": "3.9.800.v20251105-1620",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.core.contenttype_3.9.800.v20251105-1620.jar",
+   "sha256": "e0c2db96600d519ce36a75f9b7c971afd2870d2d059eee4bf2436d9b33aa0b8d"
+  },
+  {
+   "id": "org.eclipse.core.databinding",
+   "version": "1.13.700.v20251023-1511",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.core.databinding_1.13.700.v20251023-1511.jar",
+   "sha256": "475f541642752e9e27868571c1de2186b223b6e369e11fb0a51ff17372093186"
+  },
+  {
+   "id": "org.eclipse.core.databinding.beans",
+   "version": "1.10.500.v20250916-0941",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.core.databinding.beans_1.10.500.v20250916-0941.jar",
+   "sha256": "11eb65dc27ed02c32e3e4d6c9af3a8e11e5eda2848903a74a573543e17cd2490"
+  },
+  {
+   "id": "org.eclipse.core.databinding.observable",
+   "version": "1.13.500.v20251103-0735",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.core.databinding.observable_1.13.500.v20251103-0735.jar",
+   "sha256": "2a801e18f4a4ebcf28b4376ab13c04205cfaf5c085f436c8bde89ba09da50950"
+  },
+  {
+   "id": "org.eclipse.core.databinding.property",
+   "version": "1.10.500.v20250916-0931",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.core.databinding.property_1.10.500.v20250916-0931.jar",
+   "sha256": "3e2e4fbea4e4fc7c8842812a7ffc89fb03d95bfcdb858fcff5ffb7cb1f517e07"
+  },
+  {
+   "id": "org.eclipse.core.expressions",
+   "version": "3.9.500.v20250608-0434",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.core.expressions_3.9.500.v20250608-0434.jar",
+   "sha256": "8444b5de90c9b4ab528c8ea5c341c7e872d0dbe8241ab79085551086d96e7c9e"
+  },
+  {
+   "id": "org.eclipse.core.filesystem",
+   "version": "1.11.400.v20251107-0507",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.core.filesystem_1.11.400.v20251107-0507.jar",
+   "sha256": "6f70b95d14b90ec57b94c5e3dba7e1d189679cf9a4bc4526e9c91beed7d6a0ef"
+  },
+  {
+   "id": "org.eclipse.core.jobs",
+   "version": "3.15.700.v20250725-1147",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.core.jobs_3.15.700.v20250725-1147.jar",
+   "sha256": "37015179a7b9b90d16cb92f4b1be6083a1a6dad25428fa8f6b89626f0cc2da79"
+  },
+  {
+   "id": "org.eclipse.core.resources",
+   "version": "3.23.100.v20251106-1705",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.core.resources_3.23.100.v20251106-1705.jar",
+   "sha256": "fa21146a5033ac8d53a55f7df68d952ceb68b1097d9986aa9b799872ff608574"
+  },
+  {
+   "id": "org.eclipse.core.runtime",
+   "version": "3.34.100.v20251111-1421",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.core.runtime_3.34.100.v20251111-1421.jar",
+   "sha256": "181180916a2bfe4da2c06e8c7c305586bc6bb6f14c87845c0562d20edf688890"
+  },
+  {
+   "id": "org.eclipse.core.variables",
+   "version": "3.6.700.v20250913-1442",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.core.variables_3.6.700.v20250913-1442.jar",
+   "sha256": "dd33a48fb6e349c4dbd25124db0acb486bb705ba9735cf42b28355e309c1eb8c"
+  },
+  {
+   "id": "org.eclipse.debug.core",
+   "version": "3.23.200.v20251107-0507",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.debug.core_3.23.200.v20251107-0507.jar",
+   "sha256": "b565e8dea240564d94ad8d5cb64aa9e1e796192739d5aee9fa0af816b7fa03b1"
+  },
+  {
+   "id": "org.eclipse.e4.core.di",
+   "version": "1.9.700.v20250609-0907",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.e4.core.di_1.9.700.v20250609-0907.jar",
+   "sha256": "f785ef7963586779e6d3c5af10900bf9a243e95b24b472a1e2d53c9386ce6c96"
+  },
+  {
+   "id": "org.eclipse.e4.core.di.annotations",
+   "version": "1.8.400.v20240413-1529",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.e4.core.di.annotations_1.8.400.v20240413-1529.jar",
+   "sha256": "6e4cdb6c9c46b328294d42f4be7891cf4e338a08c2c710f242e31f8ca55f38ac"
+  },
+  {
+   "id": "org.eclipse.emf",
+   "version": "2.9.0.v20230211-1150",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.emf_2.9.0.v20230211-1150.jar",
+   "sha256": "ce5d550879a62aa8423de953898cb2a03fadca551d929b9dbd9e7f2aef6e2738"
+  },
+  {
+   "id": "org.eclipse.emf.cdo",
+   "version": "4.29.0.v20251117-1051",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.emf.cdo_4.29.0.v20251117-1051.jar",
+   "sha256": "16d8a71e0c0e13a8c24b452016336cf6dc4f8176da7408519a3142584d83f5e4"
+  },
+  {
+   "id": "org.eclipse.emf.cdo.common",
+   "version": "4.27.0.v20251202-0902",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.emf.cdo.common_4.27.0.v20251202-0902.jar",
+   "sha256": "6fe835cc3042af73d1f21e9010069d41d515fd9367beb5d3e67085c217bb42d2"
+  },
+  {
+   "id": "org.eclipse.emf.codegen",
+   "version": "2.27.0.v20250910-1205",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.emf.codegen_2.27.0.v20250910-1205.jar",
+   "sha256": "5520f4e5cf59caa921dfde4d519d7ff3286503578ff8f405e2d018bbecf2a292"
+  },
+  {
+   "id": "org.eclipse.emf.codegen.ecore",
+   "version": "2.44.0.v20251025-0946",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.emf.codegen.ecore_2.44.0.v20251025-0946.jar",
+   "sha256": "d062384378d98ad58b92d873973dfcdec7c0af99a160b6e16fc2acb607564c0a"
+  },
+  {
+   "id": "org.eclipse.emf.common",
+   "version": "2.44.0.v20251025-0946",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.emf.common_2.44.0.v20251025-0946.jar",
+   "sha256": "a35436f2811295603bbc56f752e967339f7ca842b45df910a79700453277b97a"
+  },
+  {
+   "id": "org.eclipse.emf.databinding",
+   "version": "1.9.0.v20250910-1205",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.emf.databinding_1.9.0.v20250910-1205.jar",
+   "sha256": "17710a19e74651b4ef2d2ffc1af92d83f8f28e8e9212de36e956a89b3491e28e"
+  },
+  {
+   "id": "org.eclipse.emf.ecore",
+   "version": "2.41.0.v20251025-0946",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.emf.ecore_2.41.0.v20251025-0946.jar",
+   "sha256": "c2473ebf30c2e8daf446638913257b8c3f5219a35318f3679c234482dd23228b"
+  },
+  {
+   "id": "org.eclipse.emf.ecore.change",
+   "version": "2.17.0.v20250910-1205",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.emf.ecore.change_2.17.0.v20250910-1205.jar",
+   "sha256": "3ae6fa9991fc38bb75b649624ce4a9e304eb685c288d0ea680d8eb15705da7ff"
+  },
+  {
+   "id": "org.eclipse.emf.ecore.xmi",
+   "version": "2.39.0.v20250910-1205",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.emf.ecore.xmi_2.39.0.v20250910-1205.jar",
+   "sha256": "c3d1e847f168e5a2602449b8afd67527a45959a94e259a1b1cbc705ad290e245"
+  },
+  {
+   "id": "org.eclipse.emf.edit",
+   "version": "2.23.0.v20250910-1205",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.emf.edit_2.23.0.v20250910-1205.jar",
+   "sha256": "6596e62fb49a07f41666fa31ecd9be8cadc0e8620e811629feca86375a30e0dc"
+  },
+  {
+   "id": "org.eclipse.emf.mwe.core",
+   "version": "1.18.0.v20251122-0744",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.emf.mwe.core_1.18.0.v20251122-0744.jar",
+   "sha256": "2803173e07b01420981e2d1f5fa3fc40c3035cd107d41360fd2a4442356e803b"
+  },
+  {
+   "id": "org.eclipse.emf.mwe.utils",
+   "version": "1.18.0.v20251122-0744",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.emf.mwe.utils_1.18.0.v20251122-0744.jar",
+   "sha256": "7ca56ee017df4a346a2bc5666e48f876ad40b7d270d7f897769f4d0e063aa49b"
+  },
+  {
+   "id": "org.eclipse.emf.mwe2.runtime",
+   "version": "2.24.0.v20251122-0744",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.emf.mwe2.runtime_2.24.0.v20251122-0744.jar",
+   "sha256": "f4813c1aa9d651afb4e498b8ad83b174b94af68eefdc6e045c4f9e32f1047f80"
+  },
+  {
+   "id": "org.eclipse.equinox.app",
+   "version": "1.7.500.v20250629-0337",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.equinox.app_1.7.500.v20250629-0337.jar",
+   "sha256": "19f2e3611347db6433a48a62187c9f6bd46886d0d56836697dafffe985ea93ef"
+  },
+  {
+   "id": "org.eclipse.equinox.common",
+   "version": "3.20.300.v20251111-0312",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.equinox.common_3.20.300.v20251111-0312.jar",
+   "sha256": "855d239af29ddb1d2248d378697c095be62efb9a5b3c1bb26d31f7b97a8e16ae"
+  },
+  {
+   "id": "org.eclipse.equinox.preferences",
+   "version": "3.12.100.v20251111-0704",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.equinox.preferences_3.12.100.v20251111-0704.jar",
+   "sha256": "fd04e81a28ab32b6bb073286eb293c44b760176fcf1e35ef15614d62df820f86"
+  },
+  {
+   "id": "org.eclipse.equinox.registry",
+   "version": "3.12.600.v20250906-0651",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.equinox.registry_3.12.600.v20250906-0651.jar",
+   "sha256": "4f8cd72681446b598390a8c24ee9b9996f6e4c5fabed022b50bd26f6f5a0bf6c"
+  },
+  {
+   "id": "org.eclipse.jdt.annotation",
+   "version": "2.4.100.v20251017-1955",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.jdt.annotation_2.4.100.v20251017-1955.jar",
+   "sha256": "0bebc03c509486eb15b4298a11fc3faa3c6a56758ba75d82e47eb050a1a130c0"
+  },
+  {
+   "id": "org.eclipse.jdt.apt.core",
+   "version": "3.8.600.v20241001-0914",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.jdt.apt.core_3.8.600.v20241001-0914.jar",
+   "sha256": "41aff6f0b4209418e4511b2070f3259c2cf4310a4a35e730e7a581131b917aad"
+  },
+  {
+   "id": "org.eclipse.jdt.core",
+   "version": "3.44.0.v20251118-1842",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.jdt.core_3.44.0.v20251118-1842.jar",
+   "sha256": "5cc842b72f8c87086747d464c1c375680c84eaae2dfd83f53a43205a221bf5e7"
+  },
+  {
+   "id": "org.eclipse.jdt.core.compiler.batch",
+   "version": "3.44.0.v20251118-1623",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.jdt.core.compiler.batch_3.44.0.v20251118-1623.jar",
+   "sha256": "14c46ddc2e511c46c998da728f6a80f13a689c920f3832402f7ad150f6a6188d"
+  },
+  {
+   "id": "org.eclipse.jdt.debug",
+   "version": "3.25.0.v20251031-2243",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.jdt.debug_3.25.0.v20251031-2243.jar",
+   "sha256": "71eb25a68ddc6187eb4c9cdae9f1b252da76ec342191d658f2db8b0b6378034d"
+  },
+  {
+   "id": "org.eclipse.jdt.launching",
+   "version": "3.24.0.v20251031-2243",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.jdt.launching_3.24.0.v20251031-2243.jar",
+   "sha256": "eb4ca6afc8cf8ac442e1618457f01aa2c6be4b7c3eac12b4770e975c964e85f0"
+  },
+  {
+   "id": "org.eclipse.m2m.qvt.oml",
+   "version": "3.11.0.v20251124-1059",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.m2m.qvt.oml_3.11.0.v20251124-1059.jar",
+   "sha256": "50ae494d6846f2eac67eee4db2abc749514e7bd2ee9e39d0b1b28c208e4a83c9"
+  },
+  {
+   "id": "org.eclipse.m2m.qvt.oml.common",
+   "version": "3.11.0.v20251124-1059",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.m2m.qvt.oml.common_3.11.0.v20251124-1059.jar",
+   "sha256": "b6fd5a78228a002380c45ac2e7883990724741ba4b84dcba9519cfbcc1a221b9"
+  },
+  {
+   "id": "org.eclipse.m2m.qvt.oml.cst.parser",
+   "version": "3.11.0.v20251124-1059",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.m2m.qvt.oml.cst.parser_3.11.0.v20251124-1059.jar",
+   "sha256": "397e969dd4dec37b9c62f0ecd47e1f2d4f666cdae8b4d34ec675990328283929"
+  },
+  {
+   "id": "org.eclipse.m2m.qvt.oml.ecore.imperativeocl",
+   "version": "3.11.0.v20251124-1059",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.m2m.qvt.oml.ecore.imperativeocl_3.11.0.v20251124-1059.jar",
+   "sha256": "4c6ec465b2bf477078534033f31f83618e4245eb19cf0f7c728913270a518d13"
+  },
+  {
+   "id": "org.eclipse.m2m.qvt.oml.emf.util",
+   "version": "3.11.0.v20251124-1059",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.m2m.qvt.oml.emf.util_3.11.0.v20251124-1059.jar",
+   "sha256": "1d0f2ed50292155afe4799ff30de7df38ed95bc60c5d323e1cf1e80b34ccef3d"
+  },
+  {
+   "id": "org.eclipse.m2m.qvt.oml.ocl",
+   "version": "3.11.0.v20251124-1059",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.m2m.qvt.oml.ocl_3.11.0.v20251124-1059.jar",
+   "sha256": "2f41259e89439dc4069f8c282ca2a261efe8dfe235dd555721eb9f07d42a0543"
+  },
+  {
+   "id": "org.eclipse.m2m.qvt.oml.project",
+   "version": "3.11.0.v20251124-1059",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.m2m.qvt.oml.project_3.11.0.v20251124-1059.jar",
+   "sha256": "c0ab237c7959ce8259fbff7d735762f8d2d7b3886ba5585b44c78caed450783d"
+  },
+  {
+   "id": "org.eclipse.m2m.qvt.oml.runtime",
+   "version": "3.11.0.v20251124-1059",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.m2m.qvt.oml.runtime_3.11.0.v20251124-1059.jar",
+   "sha256": "9e0e1ce93d08e461fe0437c6d36a7d643b2780a9875e1728aacf2465dc3d2980"
+  },
+  {
+   "id": "org.eclipse.net4j",
+   "version": "4.21.0.v20250926-1543",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.net4j_4.21.0.v20250926-1543.jar",
+   "sha256": "398f96e4b68ee3e36508774feef585a2fa1fdf14037832b196f0cf02b55042c1"
+  },
+  {
+   "id": "org.eclipse.net4j.util",
+   "version": "3.29.0.v20251117-1051",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.net4j.util_3.29.0.v20251117-1051.jar",
+   "sha256": "ca36499aea5ea40a001b39a00b255e40037f4ec64164e544f950f40b830a59ba"
+  },
+  {
+   "id": "org.eclipse.ocl",
+   "version": "3.22.0.v20240902-1518",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.ocl_3.22.0.v20240902-1518.jar",
+   "sha256": "e3b2448b97709e2beac29e1755756cd92b597be92ae23bb8b318cc7cce1776d5"
+  },
+  {
+   "id": "org.eclipse.ocl.common",
+   "version": "1.22.0.v20240902-1518",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.ocl.common_1.22.0.v20240902-1518.jar",
+   "sha256": "0e5b5ac71e9320c91e6a5245e7a6e9c1290bfbbfd65794b39a4df99abfcead06"
+  },
+  {
+   "id": "org.eclipse.ocl.ecore",
+   "version": "3.22.0.v20240902-1518",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.ocl.ecore_3.22.0.v20240902-1518.jar",
+   "sha256": "a6db1572a9dc854a81c2ce641f09e455bf2033d5fe932c24398edf08dd2cf3e3"
+  },
+  {
+   "id": "org.eclipse.osgi",
+   "version": "3.24.0.v20251126-0427",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.osgi_3.24.0.v20251126-0427.jar",
+   "sha256": "789454014c150f2adf681cd80f8ecf49817d93ed790f3659b362dca07ade87b8"
+  },
+  {
+   "id": "org.eclipse.text",
+   "version": "3.14.500.v20251103-0730",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.text_3.14.500.v20251103-0730.jar",
+   "sha256": "1b6758522917f7cf0b7a7aa42bfefed5dbbae862899adab4fe3bed5536dc78ca"
+  },
+  {
+   "id": "org.eclipse.uml2",
+   "version": "5.5.3.v20221116-1811",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.uml2_5.5.3.v20221116-1811.jar",
+   "sha256": "123b3527ba6b57761d1c1d2e82964a535ccf9e9a68bc642cfcb011c91b06330c"
+  },
+  {
+   "id": "org.eclipse.uml2.common",
+   "version": "2.5.0.v20221116-1811",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.uml2.common_2.5.0.v20221116-1811.jar",
+   "sha256": "f69dc6416c0bc9832291ad79d24aa35d209a8f1e203a9e3e863643c69810fe7e"
+  },
+  {
+   "id": "org.eclipse.uml2.types",
+   "version": "2.5.0.v20221116-1811",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.uml2.types_2.5.0.v20221116-1811.jar",
+   "sha256": "920f5b5d0370da5c633225baaae7fe34a5553d7e682d587966ab0da019be51dd"
+  },
+  {
+   "id": "org.eclipse.xtend.core",
+   "version": "2.41.0.v20251124-0739",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.xtend.core_2.41.0.v20251124-0739.jar",
+   "sha256": "ddf3929beaf1ef7522af9d7bd7cf7df29ce765be8a07f01f0a5f5acd1b79744c"
+  },
+  {
+   "id": "org.eclipse.xtend.lib",
+   "version": "2.41.0.v20251124-0739",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.xtend.lib_2.41.0.v20251124-0739.jar",
+   "sha256": "71633020e0ffd798fde80577591f2c1b1842d414a8acf6eae05991d68c9abef7"
+  },
+  {
+   "id": "org.eclipse.xtend.lib.macro",
+   "version": "2.41.0.v20251124-0739",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.xtend.lib.macro_2.41.0.v20251124-0739.jar",
+   "sha256": "1b1b36dff6a6c1ecc06a76bfc2fc9bf3127e5359fad14aa5670894c65d1d5f42"
+  },
+  {
+   "id": "org.eclipse.xtend.standalone",
+   "version": "2.41.0.v20251124-0739",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.xtend.standalone_2.41.0.v20251124-0739.jar",
+   "sha256": "3bd993d4a352f243efe8a32916d6055364dfec83eb308c20fd067ff30e8499d0"
+  },
+  {
+   "id": "org.eclipse.xtext",
+   "version": "2.41.0.v20251124-0739",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.xtext_2.41.0.v20251124-0739.jar",
+   "sha256": "9f75cb4995bd699af1a10dcccf0b55f7a4ccceab95e35007df35e39d915fe092"
+  },
+  {
+   "id": "org.eclipse.xtext.common.types",
+   "version": "2.41.0.v20251124-0739",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.xtext.common.types_2.41.0.v20251124-0739.jar",
+   "sha256": "ee9d812cf4e81850539092463c1638789a0fac72a4ddb87328de10c5fac84f2e"
+  },
+  {
+   "id": "org.eclipse.xtext.ecore",
+   "version": "2.41.0.v20251124-0739",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.xtext.ecore_2.41.0.v20251124-0739.jar",
+   "sha256": "79a3c5ca4339c1d7a4c1580463b13065da7677c3935f80b6ac8dbd218e816ab7"
+  },
+  {
+   "id": "org.eclipse.xtext.smap",
+   "version": "2.41.0.v20251124-0739",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.xtext.smap_2.41.0.v20251124-0739.jar",
+   "sha256": "419e1a6b8586fb948d12f20ccaa43a75fb12d1a0ccd40143fecf0a662ba74dcd"
+  },
+  {
+   "id": "org.eclipse.xtext.util",
+   "version": "2.41.0.v20251124-0739",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.xtext.util_2.41.0.v20251124-0739.jar",
+   "sha256": "fcedcaacc23a6819eae01b7dbbc8fd6c63eed1685b355147a6844b5874d815f3"
+  },
+  {
+   "id": "org.eclipse.xtext.xbase",
+   "version": "2.41.0.v20251124-0739",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.xtext.xbase_2.41.0.v20251124-0739.jar",
+   "sha256": "3105ae8bd893c79055b227f0c518ff72ec8461d0dd857f3fd993e4401e8e7bce"
+  },
+  {
+   "id": "org.eclipse.xtext.xbase.lib",
+   "version": "2.41.0.v20251124-0739",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.xtext.xbase.lib_2.41.0.v20251124-0739.jar",
+   "sha256": "c06b502f4fda81bfaa0447f9cc216d437aed28b9b287c68d2508465a659d40e7"
+  },
+  {
+   "id": "org.eclipse.xtext.xtext.generator",
+   "version": "2.41.0.v20251124-0739",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.eclipse.xtext.xtext.generator_2.41.0.v20251124-0739.jar",
+   "sha256": "afaab0e8425a9292da5a22ec3beae32540470c60749e561698b3ea985300244f"
+  },
+  {
+   "id": "org.jscience",
+   "version": "4.3.1",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/org.jscience_4.3.1.jar",
+   "sha256": "fd4492a83d0b7915f6a9aa0948d319756b9129a728201e6aebc5a292b3d1f85f"
+  },
+  {
+   "id": "org.objectweb.asm",
+   "version": "9.9.0",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.objectweb.asm_9.9.0.jar",
+   "sha256": "03d99a74ad1ee5c71334ef67437f4ef4fe3488caa7c96d8645abc73c8e2017d4"
+  },
+  {
+   "id": "org.osgi.service.prefs",
+   "version": "1.1.2.202109301733",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/org.osgi.service.prefs_1.1.2.202109301733.jar",
+   "sha256": "43c7c870710e363405d422da653cce0d798a4537f76e4930f79bceadd3a55345"
+  },
+  {
+   "id": "org.palladiosimulator.analyzer.accuracy",
+   "version": "6.0.0.202610020008",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/org.palladiosimulator.analyzer.accuracy_6.0.0.202610020008.jar",
+   "sha256": "67cc4aac487a4a4f6462c54fe6fd4acb58c288ba3f68a25fb1282dabcb1fac17"
+  },
+  {
+   "id": "org.palladiosimulator.analyzer.completions",
+   "version": "6.0.0.202610020008",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/org.palladiosimulator.analyzer.completions_6.0.0.202610020008.jar",
+   "sha256": "041baa8523f37a3ae6e968b93abd831b9c0bc8f58d89128effd11afec14415fa"
+  },
+  {
+   "id": "org.palladiosimulator.analyzer.quality",
+   "version": "6.0.0.202610020008",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/org.palladiosimulator.analyzer.quality_6.0.0.202610020008.jar",
+   "sha256": "de2e7657a6ca85dc785af5ce19a0eefe1f3e502f61a107d3cd064ef44b0f0b6e"
+  },
+  {
+   "id": "org.palladiosimulator.analyzer.workflow",
+   "version": "6.0.0.202610020008",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/org.palladiosimulator.analyzer.workflow_6.0.0.202610020008.jar",
+   "sha256": "a3b13e6bd34dc8d70686c6bf61c85efc18e7a8202bac38c3788b6222eeb9731b"
+  },
+  {
+   "id": "org.palladiosimulator.analyzer.workflow.core",
+   "version": "6.0.0.202610020008",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/org.palladiosimulator.analyzer.workflow.core_6.0.0.202610020008.jar",
+   "sha256": "cbc40925c149375f1749604c73cdcf3e275bd250ce1a0177c3c87f50ba685ce5"
+  },
+  {
+   "id": "org.palladiosimulator.commons",
+   "version": "6.0.0.202610010004",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/org.palladiosimulator.commons_6.0.0.202610010004.jar",
+   "sha256": "9c135892f2acc1077dd7b5708877f86f948c72809b52937ba24372fc8e67172d"
+  },
+  {
+   "id": "org.palladiosimulator.commons.stoex",
+   "version": "6.0.0.202610010004",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/org.palladiosimulator.commons.stoex_6.0.0.202610010004.jar",
+   "sha256": "86fd7fbc367f5ba638399feaed24df51b257e8ca41dadc636631d6474bdb9185"
+  },
+  {
+   "id": "org.palladiosimulator.edp2",
+   "version": "6.0.0.202610010014",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/org.palladiosimulator.edp2_6.0.0.202610010014.jar",
+   "sha256": "ce32bbef503596f00f42ab784d70901472aa3a0872438ab3818757b7532c0055"
+  },
+  {
+   "id": "org.palladiosimulator.edp2.dao",
+   "version": "6.0.0.202610010014",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/org.palladiosimulator.edp2.dao_6.0.0.202610010014.jar",
+   "sha256": "e3241295de89418930057e06d1b08ac7f6d65cc6e550d8ffc645edaef124ca43"
+  },
+  {
+   "id": "org.palladiosimulator.edp2.util",
+   "version": "6.0.0.202610010014",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/org.palladiosimulator.edp2.util_6.0.0.202610010014.jar",
+   "sha256": "fa15848ceed5a82ec3d28ca23b128123f8530541fb240a7bc6ddbc529d66efbb"
+  },
+  {
+   "id": "org.palladiosimulator.measurementframework",
+   "version": "6.0.0.202610010011",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/org.palladiosimulator.measurementframework_6.0.0.202610010011.jar",
+   "sha256": "31d98c1fe8f69a2f27eb2818414af0e2748c081e5f6cb091fcae3794d4edc766"
+  },
+  {
+   "id": "org.palladiosimulator.metricspec",
+   "version": "6.0.0.202610010007",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/org.palladiosimulator.metricspec_6.0.0.202610010007.jar",
+   "sha256": "fe9214d6a23e9c3e7f75affd5a89b395c5b3d99a04ac0ff9b8637136816cd32b"
+  },
+  {
+   "id": "org.palladiosimulator.metricspec.resources",
+   "version": "6.0.0.202610010007",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/org.palladiosimulator.metricspec.resources_6.0.0.202610010007.jar",
+   "sha256": "2d3cd86e09e0408de2da8b40cec203964c45148994fbba6718ea3175e883106c"
+  },
+  {
+   "id": "org.palladiosimulator.monitorrepository",
+   "version": "6.0.0.202610020008",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/org.palladiosimulator.monitorrepository_6.0.0.202610020008.jar",
+   "sha256": "edefb0dab2d79b8c4a586f177190f3717de2b68c3bcf7a1efe43c4dec5857150"
+  },
+  {
+   "id": "org.palladiosimulator.pcm",
+   "version": "6.0.0.202610010018",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/org.palladiosimulator.pcm_6.0.0.202610010018.jar",
+   "sha256": "4396b4a5dfbf5558280a816c125d08464eeb612bcbd072edd66821fb39767bd0"
+  },
+  {
+   "id": "org.palladiosimulator.pcm.edp2.measuringpoint",
+   "version": "6.0.0.202610010018",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/org.palladiosimulator.pcm.edp2.measuringpoint_6.0.0.202610010018.jar",
+   "sha256": "92c3cb2ecee363e3c5976e892afea3aaa30b09b397a9283206860cadfe72a013"
+  },
+  {
+   "id": "org.palladiosimulator.pcm.resources",
+   "version": "6.0.0.202610010018",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/org.palladiosimulator.pcm.resources_6.0.0.202610010018.jar",
+   "sha256": "444f50b89179134572f5a7e77e766fe7aa7589a9a2675fe5a714056a24ee06ef"
+  },
+  {
+   "id": "org.palladiosimulator.probeframework",
+   "version": "6.0.0.202610010018",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/org.palladiosimulator.probeframework_6.0.0.202610010018.jar",
+   "sha256": "e6aa589e21c1442fd3fecae0d487571c2a730c9f968208f6cefbffd7eccc5720"
+  },
+  {
+   "id": "org.palladiosimulator.recorderframework",
+   "version": "6.0.0.202610010021",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/org.palladiosimulator.recorderframework_6.0.0.202610010021.jar",
+   "sha256": "a9bcdd406fc9eb0a475293d5672b60f2a5cb0b2ae8b623f8f112f9d0f24b68df"
+  },
+  {
+   "id": "org.palladiosimulator.recorderframework.core",
+   "version": "6.0.0.202610010021",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/org.palladiosimulator.recorderframework.core_6.0.0.202610010021.jar",
+   "sha256": "1058dcaa426aeb96b4d865f9a34ad58f19f28cbe0bac313047f1eefd7aede95f"
+  },
+  {
+   "id": "org.palladiosimulator.reliability",
+   "version": "6.0.0.202610020017",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/org.palladiosimulator.reliability_6.0.0.202610020017.jar",
+   "sha256": "36f4c8fd23d51d67155fbabcac43ef63386d9fd8da02dbc13e577901860e2849"
+  },
+  {
+   "id": "org.palladiosimulator.spd",
+   "version": "1.0.0.202610020021",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-addons-spd-metamodel/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-addons-spd-metamodel/nightly/plugins/org.palladiosimulator.spd_1.0.0.202610020021.jar",
+   "sha256": "cb4583bbb7358c959be96155bc7233e2d355a28fcc926387f8c962f7fb8b8d38"
+  },
+  {
+   "id": "org.palladiosimulator.spd.measuringpoint",
+   "version": "1.0.0.202610020021",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-addons-spd-metamodel/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-addons-spd-metamodel/nightly/plugins/org.palladiosimulator.spd.measuringpoint_1.0.0.202610020021.jar",
+   "sha256": "802eb824a743a0d564a67a9190c064f6d21fa5670df9e59ba0bba2b856a26967"
+  },
+  {
+   "id": "org.palladiosimulator.spd.semantic",
+   "version": "1.0.0.202610020021",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-addons-spd-metamodel/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-addons-spd-metamodel/nightly/plugins/org.palladiosimulator.spd.semantic_1.0.0.202610020021.jar",
+   "sha256": "37a0bd5ba9a9bf3a9dd7e2c9aa7e57f69594d9c1aeee0d55166f8af1bc817247"
+  },
+  {
+   "id": "org.reactivestreams",
+   "version": "1.0.2.v20181120-0809",
+   "repository": "https://download.eclipse.org/tools/orbit/downloads/2023-03/../drops/R20230302014618/repository/",
+   "url": "https://download.eclipse.org/tools/orbit/downloads/2023-03/../drops/R20230302014618/repository/plugins/org.reactivestreams_1.0.2.v20181120-0809.jar",
+   "sha256": "27183149db58cca55c33d6d0e172d23ca18fbcecf49cde9a8bb023cfdc5f81f1"
+  },
+  {
+   "id": "org.scaledl.usageevolution",
+   "version": "6.0.0.202610020008",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/org.scaledl.usageevolution_6.0.0.202610020008.jar",
+   "sha256": "64ea260883dfafb2ac3b670f2263ab514824d2a0e6fb23469be67e8d8b207872"
+  },
+  {
+   "id": "org.slf4j.apis.jcl",
+   "version": "1.7.30.v20221112-0806",
+   "repository": "https://download.eclipse.org/tools/orbit/downloads/2023-03/../drops/R20230302014618/repository/",
+   "url": "https://download.eclipse.org/tools/orbit/downloads/2023-03/../drops/R20230302014618/repository/plugins/org.slf4j.apis.jcl_1.7.30.v20221112-0806.jar",
+   "sha256": "12d78f50e669b8d83702e292cb6b6c00b5505f16153748697613f853d729ede1"
+  },
+  {
+   "id": "slf4j.api",
+   "version": "2.0.17",
+   "repository": "https://download.eclipse.org/releases/2025-12/202512101000/",
+   "url": "https://download.eclipse.org/releases/2025-12/202512101000/plugins/slf4j.api_2.0.17.jar",
+   "sha256": "7b751d952061954d5abfed7181c1f645d336091b679891591d63329c622eb832"
+  },
+  {
+   "id": "tools.descartes.dlim",
+   "version": "6.0.0.202610010004",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/tools.descartes.dlim_6.0.0.202610010004.jar",
+   "sha256": "d27051a4083905a29e6eb073c99153ec400f7761e555ca00a58fc646770aa31f"
+  },
+  {
+   "id": "tools.descartes.dlim.generator",
+   "version": "6.0.0.202610010004",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/tools.descartes.dlim.generator_6.0.0.202610010004.jar",
+   "sha256": "ca7fc24d691cd2c801e680864900c488ce9b7372d257fa04e0b1430fe62b9872"
+  },
+  {
+   "id": "tools.descartes.dlim.source",
+   "version": "6.0.0.202610010004",
+   "repository": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/",
+   "url": "https://updatesite.palladio-simulator.com/palladio-build-updatesite/nightly/plugins/tools.descartes.dlim.source_6.0.0.202610010004.jar",
+   "sha256": "c34a0991c91135c19e0656f6b8b6e9c4e96fc8d6d1c915331833e2e03a3a7346"
+  }
+ ],
+ "missing": [],
+ "excludedButRequired": [
+  "de.uka.ipd.sdq.workflow.ui (von de.uka.ipd.sdq.workflow.launchconfig)",
+  "de.uka.ipd.sdq.workflow.ui (von de.uka.ipd.sdq.workflow.workbench)",
+  "org.eclipse.debug.ui (von de.uka.ipd.sdq.workflow.launchconfig)",
+  "org.eclipse.debug.ui (von de.uka.ipd.sdq.workflow.mdsd)",
+  "org.eclipse.debug.ui (von org.palladiosimulator.analyzer.workflow)",
+  "org.eclipse.debug.ui (von org.palladiosimulator.recorderframework)",
+  "org.eclipse.emf.common.ui (von de.uka.ipd.sdq.workflow.launchconfig)",
+  "org.eclipse.swt (von org.palladiosimulator.recorderframework)",
+  "org.eclipse.ui (von de.uka.ipd.sdq.workflow.launchconfig)",
+  "org.eclipse.ui (von de.uka.ipd.sdq.workflow.workbench)",
+  "org.eclipse.ui (von org.palladiosimulator.analyzer.workflow)",
+  "org.eclipse.ui.console (von de.uka.ipd.sdq.workflow.launchconfig)",
+  "org.eclipse.ui.console (von de.uka.ipd.sdq.workflow.workbench)",
+  "org.eclipse.ui.ide (von de.uka.ipd.sdq.workflow.launchconfig)",
+  "org.eclipse.ui.views (von de.uka.ipd.sdq.workflow.launchconfig)"
+ ],
+ "conflicts": []
+}

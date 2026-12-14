@@ -1,0 +1,25 @@
+# sim-renode: RenodeRs - service time from the execution of the guest in Renode (D40)
+# Properties as in resources/launch.cmd of RenodeRsContainer.fmu in the Eclipse prototype
+# (case study); Renode runs in the same container (renode-mlps instead of the container launcher).
+name: RenodeRs
+suggested_level: renode
+port: 50053
+profile: 2
+driver: lineproto
+lineproto:
+  command: [java, -Dmlps.renode.mode=renode, -Dmlps.renode.rate=1.08106385219552,
+            -Dmlps.renode.exe=/usr/local/bin/renode-mlps, -Dmlps.renode.cmdTimeoutMs=120000,
+            "-Dmlps.renode.port={slot_port}", -Dmlps.renode.platform=/opt/mlps/mlps-renode.repl,
+            -Dmlps.renode.elf=/opt/mlps/renode-worker-multi.elf, -Dmlps.renode.unitsPerDemand=1000,
+            -Dmlps.renode.ips=7006900, -Dmlps.renode.childlog=/tmp/renode-child.log,
+            -cp, /opt/mlps/classes, de.fzi.mlps.wrapper.renoders.RenodeRsMain]
+  cwd: /opt/mlps
+  startup_timeout_s: 180
+  # one monitor base port per slot (3579, 3595, ...): otherwise parallel children
+  # would find the same free port (findFreePort is not atomic)
+  slot_port: {base: 3579, step: 16}
+environment: {}
+properties:
+  fidelity: renode
+  resolves: throughput,contention,microarchitecture
+slots: 1

@@ -1,0 +1,16 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: MLPS Compat: semanticspd Configuration Binding
+Bundle-SymbolicName: de.fzi.mlps.compat.semanticspd;singleton:=true
+Bundle-Version: 0.1.0.qualifier
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Automatic-Module-Name: de.fzi.mlps.compat.semanticspd
+Require-Bundle: org.eclipse.core.runtime,
+ org.palladiosimulator.analyzer.slingshot.core,
+ org.palladiosimulator.analyzer.workflow,
+ de.uka.ipd.sdq.workflow.mdsd,
+ de.uka.ipd.sdq.workflow.mdsd.blackboard,
+ org.palladiosimulator.spd.semantic,
+ org.palladiosimulator.analyzer.slingshot.standalone,
+ org.apache.log4j
+Export-Package: de.fzi.mlps.compat.semanticspd

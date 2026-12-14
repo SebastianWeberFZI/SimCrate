@@ -1,0 +1,146 @@
+# SimCrate - all services share ONE network namespace ("localhost" inside the stack).
+#
+#   sh setup.sh            (Linux, macOS)    builds the images, starts the stack, runs the example
+#   .\setup.ps1            (Windows)         the same
+#   docker compose up -d   (or podman compose) once the images are built
+#
+# The first service (netns) holds the namespace and publishes the ports; all others attach
+# with network_mode: service:netns and reach each other via localhost:<port>. Towards the host
+# only 127.0.0.1: the hub (8090) and the queueing-model service (50051).
+#
+# Settings through the environment or a .env file next to this file:
+#   SIMCRATE_IMAGES    image prefix              default localhost/simcrate
+#   SIMCRATE_VERSION   image tag                 default dev
+#   SIMCRATE_HUB_PORT  hub port on the host      default 8090
+#   SIMCRATE_COARSE_PORT  coarse port on the host  default 50051
+#   SIMCRATE_BASE_REGISTRY  origin of the base images, default docker.io/library
+# Inside the containers the variables keep the prefix MLPS_ of the project SimCrate comes from.
+#
+# Profiles: gem5 (sim-gem5, base image built from source in 2-4 h), tools (the clients).
+name: simcrate
+
+x-sim: &sim
+  network_mode: service:netns
+  depends_on: [netns]
+  restart: unless-stopped
+
+services:
+  netns:
+    image: ${SIMCRATE_BASE_REGISTRY:-docker.io/library}/busybox:1.36
+    command: ["sh", "-c", "trap : TERM INT; sleep infinity & wait"]
+    ports:
+      - "127.0.0.1:${SIMCRATE_HUB_PORT:-8090}:8090"        # hub (REST)
+      - "127.0.0.1:${SIMCRATE_COARSE_PORT:-50051}:50051"   # sim-coarse (FMI 3.0 over gRPC)
+
+  hub:
+    <<: *sim
+    image: ${SIMCRATE_IMAGES:-localhost/simcrate}-hub:${SIMCRATE_VERSION:-dev}
+    build:
+      context: .
+      dockerfile: hub/Containerfile
+      args:
+        BASE_REGISTRY: ${SIMCRATE_BASE_REGISTRY:-docker.io/library}
+    environment:
+      # admit clients by memory and cores (resources) or by slots only (slots)
+      MLPS_ADMISSION: ${SIMCRATE_ADMISSION:-resources}
+      MLPS_ADMISSION_MEM_MARGIN_MB: ${SIMCRATE_ADMISSION_MEM_MARGIN_MB:-1024}   # memory kept free
+      MLPS_ADMISSION_CPU_FACTOR: ${SIMCRATE_ADMISSION_CPU_FACTOR:-1.0}          # cores x factor may be handed out
+      MLPS_ADMISSION_MAX_WAIT_S: ${SIMCRATE_ADMISSION_MAX_WAIT_S:-1800}         # waiting longer: first in line
+    volumes:
+      - simcrate-hub:/data
+
+  # analytical queueing model, a C library behind the fmi3 driver
+  sim-coarse:
+    <<: *sim
+    image: ${SIMCRATE_IMAGES:-localhost/simcrate}-sim-coarse:${SIMCRATE_VERSION:-dev}
+    build:
+      context: .
+      dockerfile: sims/coarse/Containerfile
+      args:
+        BASE_REGISTRY: ${SIMCRATE_BASE_REGISTRY:-docker.io/library}
+    environment:
+      MLPS_SLOTS: ${SIMCRATE_SLOTS_COARSE:-4}          # concurrent sessions
+      MLPS_WORKERS: ${SIMCRATE_WORKERS_COARSE:-1}      # simulator host processes, ports 50051 + i * 100
+
+  # Slingshot's resource simulation (Palladio), a Java child behind the lineproto driver
+  sim-detailed:
+    <<: *sim
+    image: ${SIMCRATE_IMAGES:-localhost/simcrate}-sim-detailed:${SIMCRATE_VERSION:-dev}
+    build:
+      context: .
+      dockerfile: sims/detailed/Containerfile
+      args:
+        BASE_REGISTRY: ${SIMCRATE_BASE_REGISTRY:-docker.io/library}
+    environment:
+      MLPS_SLOTS: ${SIMCRATE_SLOTS_DETAILED:-2}
+      MLPS_WORKERS: ${SIMCRATE_WORKERS_DETAILED:-1}
+
+  # Renode 1.16.1; the base image localhost/simcrate/renode is built by setup.* from sims/renode/base
+  sim-renode:
+    <<: *sim
+    image: ${SIMCRATE_IMAGES:-localhost/simcrate}-sim-renode:${SIMCRATE_VERSION:-dev}
+    build:
+      context: .
+      dockerfile: sims/renode/Containerfile
+      args:
+        BASE_REGISTRY: ${SIMCRATE_BASE_REGISTRY:-docker.io/library}
+        RENODE_IMAGE: ${SIMCRATE_RENODE_IMAGE:-localhost/simcrate/renode:latest}
+    environment:
+      MLPS_SLOTS: ${SIMCRATE_SLOTS_RENODE:-1}
+      MLPS_WORKERS: ${SIMCRATE_WORKERS_RENODE:-1}
+
+  # DRAMSys 5.6.0; base image localhost/simcrate/dramsys from sims/dramsys/base
+  sim-dramsys:
+    <<: *sim
+    image: ${SIMCRATE_IMAGES:-localhost/simcrate}-sim-dramsys:${SIMCRATE_VERSION:-dev}
+    build:
+      context: .
+      dockerfile: sims/dramsys/Containerfile
+      args:
+        BASE_REGISTRY: ${SIMCRATE_BASE_REGISTRY:-docker.io/library}
+        DRAMSYS_IMAGE: ${SIMCRATE_DRAMSYS_IMAGE:-localhost/simcrate/dramsys:latest}
+    environment:
+      MLPS_SLOTS: ${SIMCRATE_SLOTS_DRAMSYS:-1}
+      MLPS_WORKERS: ${SIMCRATE_WORKERS_DRAMSYS:-1}
+
+  # composite behind one interface: renode serves the jobs, dramsys observes them; the parts run
+  # in sim-renode and sim-dramsys with slots leased from the hub (same image as the hub)
+  sim-renode-dramsys:
+    <<: *sim
+    image: ${SIMCRATE_IMAGES:-localhost/simcrate}-hub:${SIMCRATE_VERSION:-dev}
+    entrypoint: ["mlps-simhost", "--config", "/opt/mlps/composite/renode-dramsys.yaml"]
+    depends_on: [netns, hub]
+    environment:
+      MLPS_SLOTS: ${SIMCRATE_SLOTS_RENODE_DRAMSYS:-1}
+      MLPS_WORKERS: ${SIMCRATE_WORKERS_RENODE_DRAMSYS:-1}
+
+  # gem5 v25.1.0.1; base image localhost/simcrate/gem5 from sims/gem5/base (2-4 h); profile gem5
+  sim-gem5:
+    <<: *sim
+    profiles: [gem5]
+    image: ${SIMCRATE_IMAGES:-localhost/simcrate}-sim-gem5:${SIMCRATE_VERSION:-dev}
+    build:
+      context: .
+      dockerfile: sims/gem5/Containerfile
+      args:
+        BASE_REGISTRY: ${SIMCRATE_BASE_REGISTRY:-docker.io/library}
+        GEM5_IMAGE: ${SIMCRATE_GEM5_IMAGE:-localhost/simcrate/gem5:latest}
+    environment:
+      MLPS_SLOTS: ${SIMCRATE_SLOTS_GEM5:-1}
+      MLPS_WORKERS: ${SIMCRATE_WORKERS_GEM5:-1}
+
+  # example and benchmark clients (hub image): docker compose run --rm client <script> ...
+  #   /opt/simcrate/examples/fmi_client.py --hub http://127.0.0.1:8090 --level coarse
+  #   /opt/simcrate/examples/client_bench.py --hub http://127.0.0.1:8090 --out /out --quick
+  client:
+    profiles: [tools]
+    network_mode: service:netns
+    depends_on: [netns, hub]
+    image: ${SIMCRATE_IMAGES:-localhost/simcrate}-hub:${SIMCRATE_VERSION:-dev}
+    entrypoint: ["python"]
+    working_dir: /out
+    volumes:
+      - ./results:/out
+
+volumes:
+  simcrate-hub:
