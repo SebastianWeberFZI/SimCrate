@@ -203,7 +203,7 @@ cmd_setup() {
   done
   case " $BUILT " in *" hub "*) ;; *) finish; return 1 ;; esac
   # the composite runs in the hub image and needs both of its parts
-  case " $BUILT " in *" sim-renode "*" sim-dramsys "*) BUILT="$BUILT sim-renode-dramsys" ;; esac
+  case " $BUILT " in *" sim-renode "*) case " $BUILT " in *" sim-dramsys "*) BUILT="$BUILT sim-renode-dramsys" ;; esac ;; esac
 
   logged compose --profile gem5 down
   # shellcheck disable=SC2086
