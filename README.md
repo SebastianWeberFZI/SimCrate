@@ -35,8 +35,9 @@ Afterwards the stack starts in seconds; `setup-report.txt` records the measured 
 ## Quick start
 
 **Requirements:** Docker with Compose v2 (Docker Desktop on Windows/macOS, Docker Engine on Linux)
-or Podman with `podman compose`; an x86-64 machine with 4 or more cores, 8 GB of memory
-(16 GB recommended), about 15 GB of free disk (40 GB with gem5); network access to Docker Hub
+or Podman with `podman compose`; an x86-64 machine (tested with 8 and 16 cores; give Docker Desktop
+or the Podman machine 8 GB of memory or more). The images of the default setup take about 5 GB of
+disk; gem5 builds from source and needs considerably more. Network access to Docker Hub
 (base images), GitHub (simulator sources, the jar mirror), PyPI, the Debian and Ubuntu package
 mirrors, and for `detailed` `download.eclipse.org` and `updatesite.palladio-simulator.com`.
 Besides `git` (or the ZIP download of this repository) nothing else is needed on the host: the
